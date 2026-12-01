@@ -8,11 +8,15 @@ La page d’accueil présente les catégories et les étals. Les autres vues mon
 
 | Espace | Parcours présenté |
 | --- | --- |
-| Client | Profil démo, recherche, comparaison des vendeurs, panier multi-vendeurs, retrait ou livraison, suivi local |
+| Client | Profil démo, recherche, comparaison des vendeurs, panier multi-vendeurs ouvrant dès l'ajout, choix livraison/retrait, paiements simulés et suivi local |
 | Vendeur | Boutique fictive, ajout de produit et photo, prix, unité, stock, commandes, revenu après 5 % |
 | Administration | Vue catalogue, vendeurs, commandes et commissions de démonstration |
 
-Les six catégories, le panier multi-vendeurs et la commission de 5 % reprennent le plan fourni. Le panier calcule les sous-totaux par boutique ; la commission est prélevée sur chaque sous-total produit, et non ajoutée au total client. Les frais de livraison de 2 500 FC par vendeur sont une valeur d’exemple modifiable, pas un tarif réel.
+Les six catégories, le panier multi-vendeurs et la commission de 5 % reprennent le plan fourni. Le panier calcule les sous-totaux par boutique ; la commission est prélevée sur chaque sous-total produit, et non ajoutée au total client. Le tarif de livraison de démonstration dépend du véhicule choisi, de la distance saisie et des boutiques à récupérer : il ne représente pas un devis réel ni un itinéraire calculé.
+
+La démo inclut les choix M-Pesa, Airtel Money, Orange Money, Afrimoney et paiement sur place. Les paiements Mobile Money affichent une acceptation fictive afin de présenter le parcours sans contacter les opérateurs ni effectuer de débit. Les commandes peuvent ensuite avancer par la préparation de chaque boutique, le départ du livreur et la livraison confirmée.
+
+La carte Leaflet / OpenStreetMap présente quelques marchés connus, des prestataires de froid cités publiquement et des vendeurs fictifs avec produits d’exemple. Les vendeurs et produits ne sont pas réels ; les repères sans adresse GPS précise sont approximatifs et la carte n’est pas exhaustive. Aucun compte Google ou service Google n’est lié au projet.
 
 ## Étapes proposées après validation de la maquette
 

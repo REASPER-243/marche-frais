@@ -1,4 +1,4 @@
-const KEYS = { cart: 'mf-cart', stock: 'mf-stock', added: 'mf-added', orders: 'mf-orders', customer: 'mf-customer', checkout: 'mf-checkout' };
+const KEYS = { cart: 'mf-cart', stock: 'mf-stock', added: 'mf-added', orders: 'mf-orders', customer: 'mf-customer', checkout: 'mf-checkout', drivers: 'mf-daily-drivers' };
 const BASE_PRODUCTS = [
   { id:'p-banane', name:'Bananes plantain', category:'Fruits et légumes', emoji:'🍌', price:4500, unit:'botte', stock:18, seller:'Chez Maman Grâce', location:'Matete', image:'https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?auto=format&fit=crop&w=720&q=80', badge:'Récolte du jour' },
   { id:'p-tomate-a', name:'Tomates fraîches', category:'Fruits et légumes', emoji:'🍅', price:5500, unit:'panier', stock:12, seller:'Chez Maman Grâce', location:'Matete', image:'https://images.unsplash.com/photo-1546094096-0df4bcaaa337?auto=format&fit=crop&w=720&q=80', badge:'Très frais' },
@@ -24,12 +24,14 @@ const shortCategory = category => ({'Fruits et légumes':'FRUITS & LÉGUMES','Po
 let products = [...BASE_PRODUCTS, ...read(KEYS.added, [])];
 let cart = read(KEYS.cart, {}), stockOverrides = read(KEYS.stock, {}), orders = read(KEYS.orders, []), customer = read(KEYS.customer, null);
 let checkoutDraft = read(KEYS.checkout, {name:customer?.name||'',phone:customer?.phone||'',address:'',distance:5,courier:'moto',payment:'M-Pesa (simulation)',note:''});
+let driverRegistrations = read(KEYS.drivers, []);
 let activeCategory = 'Tous', currentOrder = null, toastTimer, kinshasaMap = null, mapMarkers = [];
 const COURIERS = [
   {id:'moto', name:'Moto Express', driver:'Livreur démo 01', vehicle:'Moto de livraison', icon:'🛵', base:1200, perKm:650, extraStop:500, suitability:'Petites commandes'},
   {id:'tricycle', name:'Frais Express', driver:'Livreur démo 02', vehicle:'Tricycle isotherme', icon:'🛺', base:2200, perKm:850, extraStop:700, suitability:'Produits frais'},
   {id:'cold', name:'Chaîne froide', driver:'Livreur démo 03', vehicle:'Camionnette frigorifique', icon:'🚚', base:4500, perKm:1200, extraStop:1000, suitability:'Frais et congelés'}
 ];
+const DEMO_DELIVERY_MS = 150000;
 const MAP_PLACES = [
   {id:'zando',type:'market',name:'Grand Marché de Kinshasa (Zando)',commune:'Gombe / Kinshasa',lat:-4.31029,lng:15.31252,address:'Centre-ville, secteur du Grand Marché.',precision:'Repère de marché OpenStreetMap.',source:'https://mapcarta.com/W467008508',sourceLabel:'Repère OSM',demoProducts:['Poisson capitaine','Farine de manioc','Poulet fermier'],vendors:['Poissons du Fleuve (démo)','Saveurs du Congo (démo)']},
   {id:'zigida',type:'market',name:'Marché Somba Zigida',commune:'Commune de Kinshasa',lat:-4.32778,lng:15.31715,address:'Avenues Dima et Plateau, secteur Pende / Boyoma.',precision:'Repère de marché OpenStreetMap.',source:'https://mapcarta.com/fr/W129297270',sourceLabel:'Repère OSM',demoProducts:['Tomates','Piments','Pommes de terre'],vendors:['Étal de Zigida (démo)','Produits frais Dima (démo)']},
@@ -55,7 +57,9 @@ const productById = id => availableProducts().find(p => p.id === id);
 const unitsInCart = () => Object.values(cart).reduce((sum, qty) => sum + Number(qty || 0), 0);
 const cartEntries = () => Object.entries(cart).map(([id, qty]) => ({product:productById(id), qty:Number(qty)})).filter(row => row.product && row.qty > 0);
 const cartGroups = () => { const groups = new Map(); cartEntries().forEach(row => { const key=row.product.seller; if(!groups.has(key)) groups.set(key,[]); groups.get(key).push(row); }); return groups; };
-const courierById = id => COURIERS.find(courier=>courier.id===id) || COURIERS[0];
+const registeredCouriers = () => driverRegistrations.map(profile=>{const base=COURIERS.find(courier=>courier.id===profile.vehicleType)||COURIERS[0];return {...base,id:profile.id,name:profile.name,driver:`Livreur journalier · ${profile.zone}`,zone:profile.zone};});
+const availableCouriers = () => [...COURIERS,...registeredCouriers()];
+const courierById = id => availableCouriers().find(courier=>courier.id===id) || COURIERS[0];
 const validDistance = value => Math.max(1,Math.min(40,Math.round(Number(value)||1)));
 const deliveryQuote = (courierId,distance,stops) => { const c=courierById(courierId), km=validDistance(distance), extra=Math.max(0,Number(stops||1)-1); return c.base+c.perKm*km+c.extraStop*extra; };
 function saveCheckoutDraft() {
@@ -66,7 +70,7 @@ function showToast(message) { const el=$('#toast'); el.textContent=message; el.c
 function setView(name) {
   $$('.view').forEach(view => { const active=view.id===`view-${name}`; view.classList.toggle('active',active); view.hidden=!active; });
   $$('.nav-link').forEach(link=>link.classList.toggle('active',link.dataset.viewLink===name));
-  if(name==='customer') renderCustomer(); if(name==='seller') renderSeller(); if(name==='admin') renderAdmin(); if(name==='couriers') renderCouriers();
+  if(name==='customer') renderCustomer(); if(name==='seller') renderSeller(); if(name==='admin') renderAdmin(); if(name==='couriers') renderCouriers(); if(name==='drivers') renderDrivers();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function getFilteredProducts() {
@@ -95,7 +99,7 @@ function renderProducts() {
 function addToCart(id) { const product=productById(id); if(!product||product.stock<1) return showToast('Ce produit n’est plus disponible.'); const next=(cart[id]||0)+1; if(next>product.stock) return showToast('La quantité disponible est atteinte.'); cart[id]=next; write(KEYS.cart,cart); renderCart(); openCart(); showToast(`${product.name} ajouté au panier. Le panier est ouvert.`); }
 function changeQuantity(id,delta) { const p=productById(id); if(!p)return; const next=(cart[id]||0)+delta; if(next<=0) delete cart[id]; else if(next<=p.stock) cart[id]=next; else showToast('La quantité disponible est atteinte.'); write(KEYS.cart,cart); renderCart(); }
 function initCheckout() {
-  $('#delivery-courier').innerHTML=COURIERS.map(c=>`<option value="${safe(c.id)}">${safe(c.icon)} ${safe(c.name)} · ${safe(c.vehicle)}</option>`).join('');
+  $('#delivery-courier').innerHTML=availableCouriers().map(c=>`<option value="${safe(c.id)}">${safe(c.icon)} ${safe(c.name)} · ${safe(c.vehicle)}</option>`).join('');
   $('#checkout-name').value=checkoutDraft.name||''; $('#checkout-phone').value=checkoutDraft.phone||''; $('#delivery-address').value=checkoutDraft.address||'';
   $('#delivery-distance').value=validDistance(checkoutDraft.distance); $('#delivery-courier').value=courierById(checkoutDraft.courier).id;
   $('#payment-method').value=[...$('#payment-method').options].some(o=>o.value===checkoutDraft.payment)?checkoutDraft.payment:'M-Pesa (simulation)'; $('#order-note').value=checkoutDraft.note||'';
@@ -122,7 +126,7 @@ function renderCart() {
   const delivery=unitsInCart()===0||deliveryMode==='pickup'?0:deliveryQuote($('#delivery-courier').value||checkoutDraft.courier,$('#delivery-distance').value||checkoutDraft.distance,groups.size);
   $('#cart-subtotal').textContent=money(subtotal); $('#cart-delivery').textContent=money(delivery); $('#cart-total').textContent=money(subtotal+delivery); $('#checkout-button').disabled=unitsInCart()===0;
   const pickup=deliveryMode==='pickup'; $('#address-field').classList.toggle('hidden',pickup); $('#delivery-fields').classList.toggle('hidden',pickup);
-  if($('#distance-note')) $('#distance-note').textContent=`Tarif démo : frais de base + tarif/km × ${validDistance($('#delivery-distance').value||checkoutDraft.distance)} km${groups.size>1?` + arrêts de ${groups.size} boutiques`:''}.`;
+  if($('#distance-note')) $('#distance-note').textContent=`Tarif démo : frais de base + tarif/km × ${validDistance($('#delivery-distance').value||checkoutDraft.distance)} km${groups.size>1?` + arrêts de ${groups.size} boutiques`:''}. Durée de livraison démo : 2 min 30, quelle que soit la distance.`;
 }
 function openCart() { $('#drawer-backdrop').hidden=false; $('#cart-drawer').classList.add('open'); $('#cart-drawer').setAttribute('aria-hidden','false'); document.body.classList.add('locked'); }
 function closeCart() { $('#cart-drawer').classList.remove('open'); $('#cart-drawer').setAttribute('aria-hidden','true'); $('#drawer-backdrop').hidden=true; document.body.classList.remove('locked'); }
@@ -144,16 +148,57 @@ function buildOrder() {
   const subtotal=suborders.reduce((sum,sub)=>sum+sub.subtotal,0), courier=deliveryMode==='delivery'?courierById($('#delivery-courier').value||checkoutDraft.courier):null, distanceKm=deliveryMode==='delivery'?validDistance($('#delivery-distance').value||checkoutDraft.distance):0;
   const delivery=deliveryMode==='delivery'?deliveryQuote(courier.id,distanceKm,suborders.length):0, payment=$('#payment-method').value;
   const onlinePayment=payment!=='Paiement sur place';
-  const order={id:`MF-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`,date:new Date().toISOString(),status:onlinePayment?'Paiement démo accepté · commande reçue':'Commande reçue · paiement sur place',method:deliveryMode==='delivery'?'Livraison à domicile':'Retrait chez les vendeurs',deliveryMode,address:deliveryMode==='delivery'?address:'Retrait auprès de chaque boutique',customer:checkoutDraft.name,phone:checkoutDraft.phone,payment,paymentStatus:onlinePayment?`Paiement ${payment.replace(' (simulation)','')} simulé et accepté pour ${money(subtotal+delivery)} · aucun débit réel`:'Paiement à régler au livreur ou au vendeur au retrait',note:checkoutDraft.note,subtotal,delivery,total:subtotal+delivery,commission:suborders.reduce((sum,sub)=>sum+sub.commission,0),suborders,trackingStep:1,courier:courier?{id:courier.id,name:courier.name,driver:courier.driver,vehicle:courier.vehicle,distanceKm,fee:delivery}:null};
+  const demoDelivery=deliveryMode==='delivery'?{startedAt:Date.now(),durationMs:DEMO_DELIVERY_MS,phaseIndex:1,nearNotified:false}:null;
+  const order={id:`MF-${new Date().getFullYear()}-${String(Date.now()).slice(-6)}`,date:new Date().toISOString(),status:deliveryMode==='delivery'?'Préparation en cours · démo':onlinePayment?'Paiement démo accepté · commande reçue':'Commande reçue · paiement sur place',method:deliveryMode==='delivery'?'Livraison à domicile':'Retrait chez les vendeurs',deliveryMode,address:deliveryMode==='delivery'?address:'Retrait auprès de chaque boutique',customer:checkoutDraft.name,phone:checkoutDraft.phone,payment,paymentStatus:onlinePayment?`Paiement ${payment.replace(' (simulation)','')} simulé et accepté pour ${money(subtotal+delivery)} · aucun débit réel`:'Paiement à régler au livreur ou au vendeur au retrait',note:checkoutDraft.note,subtotal,delivery,total:subtotal+delivery,commission:suborders.reduce((sum,sub)=>sum+sub.commission,0),suborders,trackingStep:1,courier:courier?{id:courier.id,name:courier.name,driver:courier.driver,vehicle:courier.vehicle,distanceKm,fee:delivery}:null,demoDelivery};
   entries.forEach(({product,qty})=>{stockOverrides[product.id]=Math.max(0,product.stock-qty);}); write(KEYS.stock,stockOverrides); orders.unshift(order); write(KEYS.orders,orders); cart={}; write(KEYS.cart,cart); currentOrder=order; renderAll(); closeCart(); showReceipt(order); return order;
 }
 function showReceipt(order) {
   $('#receipt-title').textContent=order.payment==='Paiement sur place'?'Commande confirmée !':'Paiement démo accepté !';
   $('#receipt-modal .modal-description').textContent=order.payment==='Paiement sur place'?'La commande générale est créée. Le règlement sera simulé au moment du retrait ou de la livraison.':'Le paiement de démonstration est indiqué comme accepté. Aucun compte n’a été contacté et aucun argent n’a été débité.';
   const mask=order.phone?`•••• ${safe(order.phone.replace(/\D/g,'').slice(-4))}`:'';
-  const route=order.courier?`${safe(order.courier.name)} · ${safe(order.courier.vehicle)} · ${order.courier.distanceKm} km · ${money(order.courier.fee)}`:'Retrait séparé auprès des boutiques';
-  $('#receipt-content').innerHTML=`<div class="receipt-order-id">Commande générale ${safe(order.id)} · ${safe(order.method)}</div><div class="receipt-customer"><strong>${safe(order.customer)}</strong>${mask?` · ${mask}`:''}<br><small>${safe(order.address)}</small>${order.courier?`<br><small>Livreur : ${route}</small>`:''}</div>${order.suborders.map(sub=>`<div class="receipt-seller"><div class="receipt-seller-top"><strong>${safe(sub.seller)}</strong><strong>${money(sub.subtotal)}</strong></div><small>${sub.items.map(item=>`${item.qty} × ${safe(item.name)}`).join(' · ')}<br>Commission vendeur (5 %) : ${money(sub.commission)} · Revenu démo : ${money(sub.payout)}</small></div>`).join('')}<div class="receipt-totals"><div class="price-line"><span>Sous-total produits</span><strong>${money(order.subtotal)}</strong></div><div class="price-line"><span>Transport (estimation démo)</span><strong>${money(order.delivery)}</strong></div><div class="price-line total-line"><span>Total commande</span><strong>${money(order.total)}</strong></div><div class="price-line"><span>Paiement</span><strong>${safe(order.payment)}</strong></div><p class="payment-note">${safe(order.paymentStatus)}.</p>${order.note?`<p class="receipt-note"><b>Note vendeur :</b> ${safe(order.note)}</p>`:''}</div>`;
-  $('#receipt-modal').showModal();
+  const route=order.courier?`${safe(order.courier.name)} · ${safe(order.courier.driver)} · ${safe(order.courier.vehicle)} · ${order.courier.distanceKm} km · ${money(order.courier.fee)}`:'Retrait séparé auprès des boutiques';
+  const eta=order.demoDelivery?`<div class="delivery-live" data-demo-eta="${safe(order.id)}"><strong data-demo-status></strong><span data-demo-countdown></span><p data-demo-reminder hidden></p></div>`:'';
+  $('#receipt-content').innerHTML=`<div class="receipt-order-id">Commande générale ${safe(order.id)} · ${safe(order.method)}</div><div class="receipt-customer"><strong>${safe(order.customer)}</strong>${mask?` · ${mask}`:''}<br><small>${safe(order.address)}</small>${order.courier?`<br><small class="receipt-driver">🚚 Livreur : ${route}</small>`:''}</div>${eta}${order.suborders.map(sub=>`<div class="receipt-seller"><div class="receipt-seller-top"><strong>${safe(sub.seller)}</strong><strong>${money(sub.subtotal)}</strong></div><small>${sub.items.map(item=>`${item.qty} × ${safe(item.name)}`).join(' · ')}<br>Commission vendeur (5 %) : ${money(sub.commission)} · Revenu démo : ${money(sub.payout)}</small></div>`).join('')}<div class="receipt-totals"><div class="price-line"><span>Sous-total produits</span><strong>${money(order.subtotal)}</strong></div><div class="price-line"><span>Transport (estimation démo)</span><strong>${money(order.delivery)}</strong></div><div class="price-line total-line"><span>Total commande</span><strong>${money(order.total)}</strong></div><div class="price-line"><span>Paiement</span><strong>${safe(order.payment)}</strong></div><p class="payment-note">${safe(order.paymentStatus)}.</p>${order.note?`<p class="receipt-note"><b>Note vendeur :</b> ${safe(order.note)}</p>`:''}</div>`;
+  updateDemoEtaElements(); $('#receipt-modal').showModal();
+}
+function demoPhaseFor(order,now=Date.now()) {
+  const elapsed=Math.max(0,now-Number(order.demoDelivery?.startedAt||now));
+  if(elapsed<30000)return {index:1,trackingStep:1,status:'Préparation en cours · démo'};
+  if(elapsed<60000)return {index:2,trackingStep:2,status:'Colis prêt · livreur attribué · démo'};
+  if(elapsed<120000)return {index:3,trackingStep:3,status:'En route · démo'};
+  if(elapsed<DEMO_DELIVERY_MS)return {index:4,trackingStep:3,status:'Livreur proche de l’adresse · démo'};
+  return {index:5,trackingStep:4,status:'Livrée · démo'};
+}
+function formatDemoTime(milliseconds) {
+  const total=Math.ceil(Math.max(0,milliseconds)/1000),minutes=Math.floor(total/60),seconds=String(total%60).padStart(2,'0');
+  return minutes?`${minutes} min ${seconds} s`:`${total} s`;
+}
+function updateDemoEtaElements(now=Date.now()) {
+  $$('[data-demo-eta]').forEach(element=>{
+    const order=orders.find(item=>item.id===element.dataset.demoEta); if(!order?.demoDelivery)return;
+    const remaining=Math.max(0,Number(order.demoDelivery.startedAt)+Number(order.demoDelivery.durationMs||DEMO_DELIVERY_MS)-now);
+    const phase=demoPhaseFor(order,now),status=$('[data-demo-status]',element),countdown=$('[data-demo-countdown]',element),reminder=$('[data-demo-reminder]',element);
+    if(status)status.textContent=order.status||phase.status;
+    if(countdown)countdown.textContent=remaining>0?`Livraison estimée dans ${formatDemoTime(remaining)}`:'Colis livré';
+    if(reminder){reminder.hidden=phase.index!==4;reminder.textContent=`🔔 Rappel démo : ${order.courier?.driver||order.courier?.name||'Le livreur'} est près de ton adresse.`;}
+  });
+}
+function syncDemoDeliveries(now=Date.now()) {
+  let changed=false,arrivalNotice='';
+  orders.forEach(order=>{
+    if(order.deliveryMode!=='delivery'||!order.demoDelivery?.startedAt)return;
+    const phase=demoPhaseFor(order,now),demo=order.demoDelivery;
+    if(demo.phaseIndex!==phase.index||order.trackingStep!==phase.trackingStep||order.status!==phase.status){
+      demo.phaseIndex=phase.index; order.trackingStep=phase.trackingStep; order.status=phase.status;
+      if(phase.index>=2)order.suborders.forEach(sub=>sub.status='Prête');
+      if(phase.index===5)order.paymentStatus=order.payment==='Paiement sur place'?'Paiement sur place simulé comme reçu · aucun argent collecté':'Paiement de démonstration accepté · aucun débit réel';
+      changed=true;
+    }
+    if(phase.index===4&&!demo.nearNotified){demo.nearNotified=true;arrivalNotice=`🔔 Rappel démo : ${order.courier?.driver||order.courier?.name||'Le livreur'} est près de l’adresse.`;changed=true;}
+  });
+  if(changed){write(KEYS.orders,orders);renderAll();}
+  updateDemoEtaElements(now);
+  if(arrivalNotice)showToast(arrivalNotice);
 }
 function updateOrderStage(order,step) {
   order.trackingStep=step;
@@ -173,10 +218,14 @@ function renderOrderCards(container,list) {
   list.forEach(order=>{
     const card=template.content.firstElementChild.cloneNode(true); $('.order-id',card).textContent=order.id; $('.order-status',card).textContent=order.status||'Commande reçue · démo';
     $('.order-vendors',card).textContent=order.suborders.map(s=>s.seller).join(' · '); $('.order-date',card).textContent=`${new Date(order.date).toLocaleDateString('fr-FR')} · ${order.method}`; $('.order-total',card).textContent=money(order.total);
-    const step=Number(order.trackingStep||1), first=order.payment==='Paiement sur place'?'Commande reçue':'Paiement démo', labels=order.deliveryMode==='pickup'?[first,'Préparation','Prête au retrait','Retirée']:[first,'Préparation','En route','Livrée'];
-    $('.order-tracking',card).innerHTML=labels.map((label,index)=>`<span class="tracking-node ${step>index?'done':''}"><i class="tracking-step"></i><small>${label}</small></span>`).join('');
-    const detail=document.createElement('p'); detail.className='order-detail-note'; detail.textContent=order.courier?`${order.courier.name} · ${order.courier.distanceKm} km · transport ${money(order.delivery)} · ${order.payment}`:`${order.payment} · ${order.paymentStatus}`; card.append(detail); container.append(card);
+    const automatic=Boolean(order.demoDelivery)&&order.deliveryMode==='delivery',step=Number(order.trackingStep||1),first=order.payment==='Paiement sur place'?'Commande reçue':'Paiement démo',labels=automatic?['Commande','Préparation','Prête','En route','Proche','Livrée']:order.deliveryMode==='pickup'?[first,'Préparation','Prête au retrait','Retirée']:[first,'Préparation','En route','Livrée'];
+    const phaseIndex=automatic?demoPhaseFor(order).index:step;
+    $('.order-tracking',card).innerHTML=labels.map((label,index)=>{const done=automatic?phaseIndex>=index:step>index;return `<span class="tracking-node ${done?'done':''} ${automatic&&phaseIndex===index?'current':''}"><i class="tracking-step"></i><small>${label}</small></span>`;}).join('');
+    const detail=document.createElement('p'); detail.className='order-detail-note'; detail.textContent=order.courier?`${order.courier.name} · ${order.courier.driver||''} · ${order.courier.vehicle||''} · ${order.courier.distanceKm} km · transport ${money(order.delivery)} · ${order.payment}`:`${order.payment} · ${order.paymentStatus}`; card.append(detail);
+    if(automatic){const live=document.createElement('div');live.className='delivery-live';live.dataset.demoEta=order.id;live.innerHTML='<strong data-demo-status></strong><span data-demo-countdown></span><p data-demo-reminder hidden></p>';card.append(live);}
+    container.append(card);
   });
+  updateDemoEtaElements();
 }
 function visiblePlaces(filter='all') { return MAP_PLACES.filter(place=>filter==='all'||(filter==='market'&&place.type==='market')||(filter==='cold'&&place.type==='cold')||(filter==='demo'&&place.type==='demo')); }
 function placeColor(type) { return type==='market'?'#477b3c':type==='cold'?'#2685a8':'#d99b36'; }
@@ -202,19 +251,37 @@ function renderCourierTariffs() {
   const distance=validDistance($('#courier-quote-distance').value),stops=Number($('#courier-quote-stops').value||1);
   $('#courier-tariff-grid').innerHTML=COURIERS.map(c=>`<article class="courier-tariff-card"><span class="courier-vehicle-icon">${c.icon}</span><div class="courier-tariff-title"><strong>${safe(c.name)}</strong><small>${safe(c.driver)} · ${safe(c.vehicle)}</small></div><b>${money(deliveryQuote(c.id,distance,stops))}</b><small>Base ${money(c.base)} + ${money(c.perKm)}/km + arrêts supplémentaires</small><span class="courier-fit">${safe(c.suitability)}</span></article>`).join('');
 }
+function renderDrivers() {
+  driverRegistrations=read(KEYS.drivers,driverRegistrations);
+  const demoCards=COURIERS.map(c=>`<article class="daily-driver-card"><span class="driver-vehicle-mark">${c.icon}</span><div><strong>${safe(c.driver)}</strong><small>${safe(c.vehicle)} · disponible en démo</small></div><span class="driver-status">Prêt</span></article>`);
+  const registeredCards=driverRegistrations.map(profile=>{const courier=registeredCouriers().find(item=>item.id===profile.id);return `<article class="daily-driver-card"><span class="driver-vehicle-mark">${courier?.icon||'🛵'}</span><div><strong>${safe(profile.name)}</strong><small>${safe(profile.zone)} · ${safe(courier?.vehicle||'Véhicule')} · livreur journalier</small></div><span class="driver-status registered">Inscrit aujourd’hui</span></article>`;});
+  $('#driver-registration-count').textContent=driverRegistrations.length;
+  $('#driver-roster').innerHTML=[...registeredCards,...demoCards].join('');
+}
+function refreshCheckoutCouriers(preselect='') {
+  const select=$('#delivery-courier'); if(!select)return;
+  const previous=preselect||select.value||checkoutDraft.courier;
+  select.innerHTML=availableCouriers().map(c=>`<option value="${safe(c.id)}">${safe(c.icon)} ${safe(c.name)} · ${safe(c.vehicle)}</option>`).join('');
+  select.value=availableCouriers().some(c=>c.id===previous)?previous:COURIERS[0].id;
+}
 function renderCourierOrders() {
   const container=$('#courier-orders'),deliveries=orders.filter(order=>order.deliveryMode==='delivery'&&order.trackingStep<4); container.replaceChildren();
   $('#courier-empty').classList.toggle('hidden',deliveries.length>0);
   deliveries.forEach(order=>{
-    const ready=order.suborders.every(sub=>sub.status==='Prête'),article=document.createElement('article'); article.className='courier-order-card';
-    article.innerHTML=`<div class="courier-order-head"><div><span class="order-id">${safe(order.id)}</span><h3>${safe(order.customer)}</h3><small>${safe(order.address)}</small></div><span class="status-pill">${safe(order.status)}</span></div><div class="courier-order-info"><span>${safe(order.courier?.name||'Livreur non choisi')} · ${safe(order.courier?.vehicle||'')} · ${Number(order.courier?.distanceKm||0)} km</span><strong>${money(order.delivery)} transport</strong></div><div class="courier-vendor-stops">${order.suborders.map(sub=>`<span class="vendor-stop ${sub.status==='Prête'?'ready':''}">${sub.status==='Prête'?'✓':'•'} ${safe(sub.seller)} · ${safe(sub.location)}</span>${sub.status!=='Prête'&&order.trackingStep===1?`<button class="vendor-ready-button" type="button" data-sub-ready="${safe(order.id)}|${safe(sub.id)}">Simuler : ${safe(sub.seller)} a préparé</button>`:''}`).join('')}</div>`;
-    if(order.trackingStep===1) article.insertAdjacentHTML('beforeend',`<p class="courier-hint">${ready?'Tous les vendeurs ont terminé. Le livreur peut partir.':'En attente de préparation par tous les vendeurs.'}</p>`);
-    const action=document.createElement('button'); action.type='button'; action.className='primary-button small-button';
-    if(order.trackingStep<2) { action.textContent='En attente des vendeurs'; action.disabled=true; }
-    else if(order.trackingStep===2) { action.textContent='Confirmer le départ du livreur'; action.addEventListener('click',()=>updateOrderStage(order,3)); }
-    else { action.textContent='Confirmer la livraison'; action.addEventListener('click',()=>updateOrderStage(order,4)); }
-    article.append(action); container.append(article);
+    const automatic=Boolean(order.demoDelivery),ready=order.suborders.every(sub=>sub.status==='Prête'),article=document.createElement('article'); article.className='courier-order-card';
+    article.innerHTML=`<div class="courier-order-head"><div><span class="order-id">${safe(order.id)}</span><h3>${safe(order.customer)}</h3><small>${safe(order.address)}</small></div><span class="status-pill">${safe(order.status)}</span></div><div class="courier-order-info"><span>${safe(order.courier?.name||'Livreur non choisi')} · ${safe(order.courier?.driver||'')} · ${safe(order.courier?.vehicle||'')} · ${Number(order.courier?.distanceKm||0)} km</span><strong>${money(order.delivery)} transport</strong></div><div class="courier-vendor-stops">${order.suborders.map(sub=>`<span class="vendor-stop ${sub.status==='Prête'?'ready':''}">${sub.status==='Prête'?'✓':'•'} ${safe(sub.seller)} · ${safe(sub.location)}</span>${!automatic&&sub.status!=='Prête'&&order.trackingStep===1?`<button class="vendor-ready-button" type="button" data-sub-ready="${safe(order.id)}|${safe(sub.id)}">Simuler : ${safe(sub.seller)} a préparé</button>`:''}`).join('')}</div>`;
+    if(automatic){article.insertAdjacentHTML('beforeend',`<div class="delivery-live" data-demo-eta="${safe(order.id)}"><strong data-demo-status></strong><span data-demo-countdown></span><p data-demo-reminder hidden></p></div><p class="courier-hint">Le statut avance automatiquement. La distance ne change pas la durée de démonstration de 2 min 30.</p>`);}
+    else {
+      if(order.trackingStep===1) article.insertAdjacentHTML('beforeend',`<p class="courier-hint">${ready?'Tous les vendeurs ont terminé. Le livreur peut partir.':'En attente de préparation par tous les vendeurs.'}</p>`);
+      const action=document.createElement('button'); action.type='button'; action.className='primary-button small-button';
+      if(order.trackingStep<2) { action.textContent='En attente des vendeurs'; action.disabled=true; }
+      else if(order.trackingStep===2) { action.textContent='Confirmer le départ du livreur'; action.addEventListener('click',()=>updateOrderStage(order,3)); }
+      else { action.textContent='Confirmer la livraison'; action.addEventListener('click',()=>updateOrderStage(order,4)); }
+      article.append(action);
+    }
+    container.append(article);
   });
+  updateDemoEtaElements();
 }
 function renderCouriers() {
   $('#courier-today').textContent=new Intl.DateTimeFormat('fr-FR',{weekday:'long',day:'numeric',month:'long'}).format(new Date());
@@ -225,12 +292,12 @@ function renderCustomer() {
   const container=$('#customer-orders'); renderOrderCards(container,orders); $('#customer-empty').classList.toggle('hidden',orders.length>0);
 }
 function renderSeller() {
-  const mine=availableProducts().filter(p=>p.seller==='Chez Maman Grâce'), mySubs=orders.flatMap(o=>o.suborders.filter(s=>s.seller==='Chez Maman Grâce').map(s=>({...s,orderId:o.id,date:o.date,method:o.method,deliveryMode:o.deliveryMode,trackingStep:o.trackingStep})));
+  const mine=availableProducts().filter(p=>p.seller==='Chez Maman Grâce'), mySubs=orders.flatMap(o=>o.suborders.filter(s=>s.seller==='Chez Maman Grâce').map(s=>({...s,orderId:o.id,date:o.date,method:o.method,deliveryMode:o.deliveryMode,trackingStep:o.trackingStep,demoDelivery:o.demoDelivery})));
   const revenue=mySubs.reduce((sum,s)=>sum+s.subtotal,0), commission=mySubs.reduce((sum,s)=>sum+s.commission,0);
   $('#seller-stats').innerHTML=`<article class="stat-card"><span>Produits actifs</span><strong>${mine.length}</strong></article><article class="stat-card"><span>Sous-commandes reçues</span><strong>${mySubs.length}</strong></article><article class="stat-card"><span>Ventes brutes · démo</span><strong>${money(revenue)}</strong></article><article class="stat-card"><span>Revenu après 5 %</span><strong>${money(revenue-commission)}</strong></article>`;
   $('#seller-products').innerHTML=mine.length?mine.map(p=>`<div class="seller-product-row"><div class="mini-product-image"><span>${safe(p.emoji)}</span>${p.image?`<img src="${safe(p.image)}" alt="" onerror="this.remove()">`:''}</div><div class="seller-product-main"><strong>${safe(p.name)}</strong><small>${money(p.price)} / ${safe(p.unit)} · ${safe(shortCategory(p.category))}</small></div><div class="stock-control"><button type="button" data-stock-delta="-1" data-id="${safe(p.id)}" aria-label="Diminuer le stock">−</button><strong>${p.stock}</strong><button type="button" data-stock-delta="1" data-id="${safe(p.id)}" aria-label="Augmenter le stock">+</button></div></div>`).join(''):'<p class="section-subtitle">Aucun produit dans cette boutique pour le moment.</p>';
   $$('[data-stock-delta]').forEach(button=>button.addEventListener('click',()=>{const p=productById(button.dataset.id),next=Math.max(0,p.stock+Number(button.dataset.stockDelta)); stockOverrides[p.id]=next; write(KEYS.stock,stockOverrides); renderAll();}));
-  $('#seller-order-count').textContent=mySubs.length; $('#seller-orders').innerHTML=mySubs.length?mySubs.map(s=>`<article class="seller-order-item"><div class="seller-order-item-top"><strong>${safe(s.orderId)}</strong><span class="status-pill">${safe(s.status)}</span></div><small>${new Date(s.date).toLocaleDateString('fr-FR')} · ${safe(s.method)}<br>${s.items.map(i=>`${i.qty} × ${safe(i.name)}`).join(' · ')}</small><div class="vendor-amount">Ventes : ${money(s.subtotal)} · Commission : ${money(s.commission)} · Net : ${money(s.payout)}</div>${s.status!=='Prête'?`<button class="outline-button small-button" type="button" data-sub-ready="${safe(s.orderId)}|${safe(s.id)}">Marquer ma sous-commande prête</button>`:s.deliveryMode==='pickup'&&s.trackingStep===2?`<button class="outline-button small-button" type="button" data-pickup-done="${safe(s.orderId)}">Confirmer le retrait</button>`:''}</article>`).join(''):'<p class="section-subtitle">Les nouvelles commandes apparaîtront ici.</p>';
+  $('#seller-order-count').textContent=mySubs.length; $('#seller-orders').innerHTML=mySubs.length?mySubs.map(s=>`<article class="seller-order-item"><div class="seller-order-item-top"><strong>${safe(s.orderId)}</strong><span class="status-pill">${safe(s.status)}</span></div><small>${new Date(s.date).toLocaleDateString('fr-FR')} · ${safe(s.method)}<br>${s.items.map(i=>`${i.qty} × ${safe(i.name)}`).join(' · ')}</small><div class="vendor-amount">Ventes : ${money(s.subtotal)} · Commission : ${money(s.commission)} · Net : ${money(s.payout)}</div>${!s.demoDelivery&&s.status!=='Prête'?`<button class="outline-button small-button" type="button" data-sub-ready="${safe(s.orderId)}|${safe(s.id)}">Marquer ma sous-commande prête</button>`:s.deliveryMode==='pickup'&&s.trackingStep===2?`<button class="outline-button small-button" type="button" data-pickup-done="${safe(s.orderId)}">Confirmer le retrait</button>`:''}</article>`).join(''):'<p class="section-subtitle">Les nouvelles commandes apparaîtront ici.</p>';
 }
 function renderAdmin() {
   const all=availableProducts(), vendors=[...new Set(all.map(p=>p.seller))], total=orders.reduce((sum,o)=>sum+o.subtotal,0), fees=orders.reduce((sum,o)=>sum+o.commission,0);
@@ -238,7 +305,8 @@ function renderAdmin() {
   $('#admin-vendors').innerHTML=vendors.map(name=>{const p=all.find(x=>x.seller===name);return `<div class="admin-vendor-row"><span class="admin-vendor-mark">${safe(name.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase())}</span><span><strong>${safe(name)}</strong><small>${safe(p.location)} · ${all.filter(x=>x.seller===name).length} produit(s)</small></span></div>`;}).join('');
   $('#admin-orders').innerHTML=orders.length?orders.slice(0,5).map(o=>`<article class="seller-order-item"><div class="seller-order-item-top"><strong>${safe(o.id)}</strong><span class="status-pill">${safe(o.status)}</span></div><small>${safe(o.customer)} · ${new Date(o.date).toLocaleDateString('fr-FR')}<br>${o.suborders.length} vendeur(s) · ${safe(o.method)}</small><div class="vendor-amount">${money(o.total)} total · Commission plateforme : ${money(o.commission)}</div></article>`).join(''):'<p class="section-subtitle">Les commandes de démonstration apparaîtront ici.</p>';
 }
-function renderAll() { renderProducts(); renderCart(); if(!$('#view-customer').hidden) renderCustomer(); if(!$('#view-seller').hidden) renderSeller(); if(!$('#view-admin').hidden) renderAdmin(); if(!$('#view-couriers').hidden) renderCouriers(); }
+function renderTrackingShortcut() { const active=orders.filter(order=>order.deliveryMode==='delivery'&&order.trackingStep<4).length; $('#tracking-shortcut-count').textContent=active?`${active} en cours`:'Mes commandes'; }
+function renderAll() { renderProducts(); renderCart(); renderTrackingShortcut(); if(!$('#view-customer').hidden) renderCustomer(); if(!$('#view-seller').hidden) renderSeller(); if(!$('#view-admin').hidden) renderAdmin(); if(!$('#view-couriers').hidden) renderCouriers(); if(!$('#view-drivers').hidden) renderDrivers(); }
 function openAccount() { $('#account-name').value=customer?.name||''; $('#account-phone').value=customer?.phone||''; $('#account-modal').showModal(); }
 function compressPhoto(file) { return new Promise((resolve,reject)=>{const reader=new FileReader(); reader.onerror=reject; reader.onload=()=>{const image=new Image(); image.onerror=reject; image.onload=()=>{const scale=Math.min(1,800/Math.max(image.width,image.height)),canvas=document.createElement('canvas'); canvas.width=Math.round(image.width*scale); canvas.height=Math.round(image.height*scale); canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height); resolve(canvas.toDataURL('image/jpeg',.78));}; image.src=reader.result;}; reader.readAsDataURL(file);}); }
 
@@ -263,6 +331,7 @@ document.addEventListener('click',event=>{
 $$('[data-close-dialog]').forEach(button=>button.addEventListener('click',()=>button.closest('dialog').close()));
 $$('dialog').forEach(dialog=>dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();}));
 $('#account-form').addEventListener('submit',event=>{event.preventDefault();customer={name:$('#account-name').value.trim(),phone:$('#account-phone').value.trim()};write(KEYS.customer,customer);$('#account-modal').close();renderCustomer();showToast('Profil de démonstration enregistré sur cet appareil.');});
+$('#driver-signup-form').addEventListener('submit',event=>{event.preventDefault();const profile={id:`daily-${Date.now()}`,name:$('#driver-name').value.trim(),phone:$('#driver-phone').value.trim(),zone:$('#driver-zone').value,vehicleType:$('#driver-vehicle-type').value,registeredAt:new Date().toISOString()};driverRegistrations=read(KEYS.drivers,[]);driverRegistrations.unshift(profile);write(KEYS.drivers,driverRegistrations);$('#driver-signup-form').reset();renderDrivers();refreshCheckoutCouriers(profile.id);checkoutDraft.courier=profile.id;write(KEYS.checkout,checkoutDraft);showToast('Inscription démo enregistrée : ce livreur est disponible au panier sur cet appareil.');});
 $('#edit-seller-profile').addEventListener('click',()=>$('#profile-modal').showModal());
 $('#show-add-product').addEventListener('click',()=>$('#product-modal').showModal());
 $('#product-form').addEventListener('submit',async event=>{event.preventDefault();const file=$('#new-product-photo').files[0];if(file&&file.size>700*1024)return showToast('Choisis une photo de moins de 700 Ko.');let image='';if(file){try{image=await compressPhoto(file);}catch{return showToast('Impossible de lire cette photo.');}}
@@ -273,5 +342,7 @@ $('#product-form').addEventListener('submit',async event=>{event.preventDefault(
 $('#track-order-button').addEventListener('click',()=>{$('#receipt-modal').close();setView('customer');});
 document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('#cart-drawer').classList.contains('open'))closeCart();});
 initCheckout();
+syncDemoDeliveries();
 renderAll();
+setInterval(syncDemoDeliveries,1000);
 

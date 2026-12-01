@@ -7,10 +7,10 @@
   <meta name="description" content="Une marketplace alimentaire de démonstration à Kinshasa : plusieurs vendeurs, un panier commun, des prix en francs congolais.">
   <title>Marché Frais — Le marché de Kinshasa, en un panier</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=delivery-2m30-20261201">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-  <script src="./app.js?v=4b50795" defer></script>
+  <script src="./app.js?v=delivery-2m30-20261201" defer></script>
 </head>
 <body>
   <div class="announcement"><span class="announcement-dot"></span> Projet de démonstration · Kinshasa · Prix en FC</div>
@@ -21,13 +21,15 @@
     </a>
     <nav class="main-nav" aria-label="Navigation principale">
       <button class="nav-link active" type="button" data-view-link="store">Le marché</button>
-      <button class="nav-link" type="button" data-view-link="customer">Mon compte</button>
+      <button class="nav-link" type="button" data-view-link="customer">Suivi</button>
       <button class="nav-link" type="button" data-view-link="couriers">Livraison</button>
+      <button class="nav-link" type="button" data-view-link="drivers">Livreurs</button>
       <button class="nav-link" type="button" data-view-link="seller">Espace vendeur</button>
       <button class="nav-link" type="button" data-view-link="admin">Administration</button>
     </nav>
     <div class="header-actions">
       <button class="icon-button account-button" type="button" id="open-account" aria-label="Ouvrir mon compte"><span class="person-icon">◎</span><span class="account-label">Mon compte</span></button>
+      <button class="track-shortcut" type="button" data-view-link="customer" aria-label="Suivre mes commandes"><span class="track-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 12h5l4 20h18l5-14H18"/><circle cx="22" cy="37" r="2.5"/><circle cx="35" cy="37" r="2.5"/><path class="track-clock" d="M34 9a7 7 0 1 1-7 7"/><path class="track-clock" d="M34 12v4l3 2"/></svg></span><span class="track-shortcut-copy"><strong>Suivi</strong><small id="tracking-shortcut-count">Mes commandes</small></span></button>
       <button class="cart-button" type="button" id="open-cart"><span class="cart-icon">▱</span><span>Mon panier</span><span class="cart-count" id="cart-count">0</span></button>
     </div>
   </header>
@@ -53,6 +55,11 @@
           <div class="hero-note"><span class="note-icon">✳</span><span><strong>Le marché se rassemble</strong><small>Des vendeurs indépendants, réunis ici.</small></span></div>
           <div class="hero-stamp"><span>Frais</span><span>local</span><span>ensemble</span></div>
         </div>
+      </div>
+
+      <div class="market-shortcuts page-wrap" aria-label="Raccourcis du marché">
+        <button class="market-shortcut" type="button" data-view-link="customer"><span class="market-shortcut-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M10 12h5l4 20h18l5-14H18"/><circle cx="22" cy="37" r="2.5"/><circle cx="35" cy="37" r="2.5"/><path class="track-clock" d="M34 9a7 7 0 1 1-7 7"/><path class="track-clock" d="M34 12v4l3 2"/></svg></span><span><strong>Suivre ma commande</strong><small>Voir le livreur et le temps restant</small></span><b>↗</b></button>
+        <button class="market-shortcut driver-shortcut" type="button" data-view-link="drivers"><span class="market-shortcut-emoji" aria-hidden="true">🛵</span><span><strong>Devenir livreur journalier</strong><small>S’inscrire pour les courses du jour</small></span><b>↗</b></button>
       </div>
 
       <div class="benefit-strip page-wrap" aria-label="Avantages de la marketplace">
@@ -115,7 +122,7 @@
 
     <section class="view dashboard-view page-wrap" id="view-couriers" aria-labelledby="couriers-title" hidden>
       <div class="dashboard-heading"><div><p class="eyebrow">LIVRAISON · KINSHASA</p><h1 id="couriers-title">Les livreurs du jour<span class="heading-dot">.</span></h1><p>Choisissez un véhicule, estimez la distance et suivez chaque étape de la course.</p></div><span class="demo-tag" id="courier-today">Tarifs de démonstration</span></div>
-      <div class="commission-note delivery-notice"><span class="commission-icon">i</span><div><strong>Parcours test : commande → préparation → départ → livraison</strong><p>Le paiement Mobile Money affiche une confirmation fictive sans débit. Dans « Espace vendeur », prépare la boutique Chez Maman Grâce ; pour les autres boutiques du panier multi-vendeurs, utilise les boutons de préparation ici, puis confirme le départ et la livraison.</p><p>Distances et prix sont des exemples : la démo ne calcule pas l’itinéraire sur la carte.</p></div></div>
+      <div class="commission-note delivery-notice"><span class="commission-icon">i</span><div><strong>Parcours automatique de démonstration : 2 min 30</strong><p>Après le paiement, la commande passe seule par la préparation, le départ, l’approche du livreur et la livraison. Un rappel fictif s’affiche quand le livreur est proche de l’adresse.</p><p>La distance modifie le prix estimé, pas la durée de démonstration. Les paiements et notifications restent fictifs.</p></div></div>
       <div class="panel-card map-panel">
         <div class="panel-heading"><div><p class="eyebrow">REPÈRES DE KINSHASA</p><h2>Marchés, vendeurs et chaîne du froid</h2><p class="section-subtitle">Cliquez sur un point pour voir les produits de démo, les adresses trouvées ou les repères approximatifs.</p></div></div>
         <div class="map-filter-row" role="group" aria-label="Filtrer les lieux sur la carte">
@@ -133,6 +140,22 @@
       <div class="section-heading compact-heading"><div><p class="eyebrow">SUIVI DES COURSES</p><h2>Commandes à livrer</h2><p class="section-subtitle">Après la préparation des vendeurs, le livreur fait avancer le statut.</p></div></div>
       <div class="courier-orders" id="courier-orders"></div>
       <div class="empty-panel" id="courier-empty"><span>🚲</span><h3>Aucune course aujourd'hui</h3><p>Les commandes en livraison apparaîtront ici après validation du panier.</p></div>
+    </section>
+
+    <section class="view dashboard-view page-wrap" id="view-drivers" aria-labelledby="drivers-title" hidden>
+      <div class="dashboard-heading"><div><p class="eyebrow">INSCRIPTION · LIVREURS DU JOUR</p><h1 id="drivers-title">Rejoindre les courses<span class="heading-dot">.</span></h1><p>Inscris un profil de livreur pour l’ajouter aux choix de livraison de la démonstration.</p></div><span class="demo-tag">Inscription locale · démo</span></div>
+      <div class="driver-page-grid">
+        <div class="panel-card driver-signup-card"><div class="panel-heading"><div><p class="eyebrow">FORMULAIRE JOURNALIER</p><h2>Inscription du livreur</h2><p class="section-subtitle">Utilise des informations fictives : rien n’est envoyé à un service externe.</p></div></div>
+          <form id="driver-signup-form" class="stack-form">
+            <label class="field-label">Nom du livreur<input id="driver-name" name="name" type="text" required maxlength="60" placeholder="Ex. Patrick Mbuyi"></label>
+            <label class="field-label">Téléphone de démonstration<input id="driver-phone" name="phone" type="tel" required maxlength="24" placeholder="Ex. +243 000 000 000"></label>
+            <div class="form-row"><label class="field-label">Commune / zone<select id="driver-zone" name="zone" required><option value="">Choisir une zone</option><option>Gombe</option><option>Limete</option><option>Matete</option><option>Ngaliema</option><option>Bandalungwa</option><option>Kasa-Vubu</option><option>Masina</option><option>N’djili</option><option>Autre zone de Kinshasa</option></select></label>
+            <label class="field-label">Véhicule<select id="driver-vehicle-type" name="vehicleType" required><option value="moto">Moto de livraison</option><option value="tricycle">Tricycle isotherme</option><option value="cold">Camionnette frigorifique</option></select></label></div>
+            <button class="primary-button full-button" type="submit">M’inscrire comme livreur du jour</button>
+          </form>
+        </div>
+        <div class="panel-card driver-roster-card"><div class="panel-heading"><div><p class="eyebrow">ÉQUIPE DE DÉMONSTRATION</p><h2>Livreurs disponibles</h2><p class="section-subtitle"><strong id="driver-registration-count">0</strong> inscription(s) journalière(s) sur cet appareil.</p></div></div><div id="driver-roster" class="driver-roster"></div><p class="driver-local-note">Les profils ajoutés ici apparaissent dans le choix du livreur au panier sur cet appareil. En production, il faudra une base de données et une validation par l’administrateur.</p></div>
+      </div>
     </section>
 
     <section class="view dashboard-view page-wrap" id="view-admin" aria-labelledby="admin-title" hidden>
@@ -160,7 +183,7 @@
         <label class="field-label address-field" id="address-field">Adresse de livraison<textarea id="delivery-address" rows="2" placeholder="Quartier, commune, repère…"></textarea></label>
         <div class="delivery-fields" id="delivery-fields">
           <div class="form-row delivery-input-row"><label class="field-label">Distance estimée<input id="delivery-distance" type="number" min="1" max="40" step="1" value="5" inputmode="numeric"></label><label class="field-label">Livreur du jour<select id="delivery-courier"></select></label></div>
-          <p class="distance-note" id="distance-note">Distance en kilomètres, saisie pour la démonstration. Le tarif s'actualise dans le total.</p>
+          <p class="distance-note" id="distance-note">Le tarif dépend de la distance ; le parcours de livraison démo dure toujours 2 min 30.</p>
         </div>
         <div class="checkout-section-title payment-heading"><span>03</span><strong>Mode de paiement</strong></div>
         <label class="select-label"><span class="sr-only">Mode de paiement</span><select id="payment-method"><option value="M-Pesa (simulation)">M-Pesa (simulation)</option><option value="Airtel Money (simulation)">Airtel Money (simulation)</option><option value="Orange Money (simulation)">Orange Money (simulation)</option><option value="Afrimoney (simulation)">Afrimoney (simulation)</option><option value="Paiement sur place">Paiement sur place (livraison ou retrait)</option></select><span class="select-chevron">⌄</span></label>
@@ -174,7 +197,7 @@
   <dialog class="modal" id="compare-modal" aria-labelledby="compare-title"><div class="modal-header"><div><p class="eyebrow">COMPARER LES OFFRES</p><h2 id="compare-title">Même produit, plusieurs vendeurs</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><div class="compare-content" id="compare-content"></div></dialog>
   <dialog class="modal" id="account-modal" aria-labelledby="account-modal-title"><div class="modal-header"><div><p class="eyebrow">ESPACE CLIENT · DÉMO</p><h2 id="account-modal-title">Ton compte du marché</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><p class="modal-description">Crée un profil de démonstration enregistré uniquement dans ce navigateur. Aucun mot de passe ni paiement n’est demandé.</p><form id="account-form" class="stack-form"><label class="field-label">Ton nom<input type="text" id="account-name" required maxlength="60" placeholder="Ex. Grâce Mbuyi"></label><label class="field-label">Téléphone (facultatif)<input type="tel" id="account-phone" maxlength="30" placeholder="Ex. +243 …"></label><button class="primary-button full-button" type="submit">Enregistrer mon profil</button></form></dialog>
   <dialog class="modal" id="product-modal" aria-labelledby="product-modal-title"><div class="modal-header"><div><p class="eyebrow">CATALOGUE VENDEUR</p><h2 id="product-modal-title">Ajouter un produit</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><form id="product-form" class="stack-form product-form"><label class="field-label">Nom du produit<input id="new-product-name" name="name" required maxlength="70" placeholder="Ex. Manioc frais"></label><div class="form-row"><label class="field-label">Catégorie<select id="new-product-category" name="category" required><option>Fruits et légumes</option><option>Poissons et produits de la mer</option><option>Viandes et volailles</option><option>Céréales et produits agricoles</option><option>Produits frais et congelés</option><option>Autres produits alimentaires</option></select></label><label class="field-label">Unité de vente<input id="new-product-unit" name="unit" required maxlength="24" placeholder="kg, sac, botte…"></label></div><div class="form-row"><label class="field-label">Prix en FC<input id="new-product-price" name="price" type="number" min="1" step="1" required placeholder="5000"></label><label class="field-label">Stock disponible<input id="new-product-stock" name="stock" type="number" min="0" step="1" required placeholder="10"></label></div><label class="field-label">Photo du produit<input id="new-product-photo" type="file" accept="image/*"><small class="field-help">Photo enregistrée sur cet appareil pour la démonstration (max. 700 Ko).</small></label><button class="primary-button full-button" type="submit">Ajouter à ma boutique</button></form></dialog>
-  <dialog class="modal" id="receipt-modal" aria-labelledby="receipt-title"><div class="receipt-success"><span class="success-mark">✓</span><p class="eyebrow">COMMANDE DE DÉMONSTRATION</p><h2 id="receipt-title">C’est noté !</h2><p class="modal-description">Une commande générale a été créée et répartie par vendeur.</p></div><div id="receipt-content" class="receipt-content"></div><div class="receipt-actions"><button class="outline-button" type="button" data-close-dialog>Continuer mes achats</button><button class="primary-button" type="button" id="track-order-button">Suivre ma commande</button></div></dialog>
+  <dialog class="modal" id="receipt-modal" aria-labelledby="receipt-title"><div class="receipt-success"><span class="success-mark">✓</span><p class="eyebrow">COMMANDE DE DÉMONSTRATION</p><h2 id="receipt-title">C’est noté !</h2><p class="modal-description">Une commande générale a été créée et répartie par vendeur.</p></div><div id="receipt-content" class="receipt-content"></div><div class="receipt-actions"><button class="outline-button" type="button" data-close-dialog>Continuer mes achats</button><button class="primary-button tracking-receipt-button" type="button" id="track-order-button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h5l4 20h18l5-14H18"/><circle cx="22" cy="37" r="2.5"/><circle cx="35" cy="37" r="2.5"/><path class="track-clock" d="M34 9a7 7 0 1 1-7 7"/><path class="track-clock" d="M34 12v4l3 2"/></svg>Suivre cette commande</button></div></dialog>
   <dialog class="modal" id="profile-modal" aria-labelledby="profile-modal-title"><div class="modal-header"><div><p class="eyebrow">BOUTIQUE DE DÉMONSTRATION</p><h2 id="profile-modal-title">Profil vendeur</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><p class="modal-description">Le profil affiché est fictif. Dans la vraie plateforme, les coordonnées vendeur seront validées avant publication.</p><div class="profile-detail"><span>Nom commercial</span><strong>Chez Maman Grâce</strong><span>Localisation</span><strong>Matete, Kinshasa</strong><span>Statut de démonstration</span><strong>Vendeur actif</strong></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 

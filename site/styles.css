@@ -545,3 +545,57 @@ h1, h2, h3, p { margin-top: 0; }
   .map-location-list { grid-template-columns: 1fr; }
   .courier-quote-controls { grid-template-columns: 1fr; }
 }
+
+/* Suivi de commande et inscription des livreurs journaliers */
+.track-shortcut { min-height: 42px; display: inline-flex; align-items: center; gap: 8px; border: 1px solid #e4e9e2; border-radius: 12px; padding: 4px 9px 4px 5px; color: var(--ink); background: white; white-space: nowrap; }
+.track-shortcut:hover, .market-shortcut:hover { border-color: #b7c8b3; background: #f5f8f2; }
+.track-shortcut-icon, .market-shortcut-icon { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 50%; color: white; background: #2189d2; box-shadow: inset 0 -4px 0 rgba(0,0,0,.1); }
+.track-shortcut-icon svg, .market-shortcut-icon svg, .tracking-receipt-button svg { width: 27px; height: 27px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.track-shortcut-copy { display: grid; gap: 1px; text-align: left; line-height: 1.15; }
+.track-shortcut-copy strong { font-size: 11px; }.track-shortcut-copy small { color: #78857c; font-size: 9px; }
+.track-clock { stroke-width: 2; }
+.market-shortcuts { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px; margin-top: 0; margin-bottom: 30px; }
+.market-shortcut { min-height: 74px; display: flex; align-items: center; gap: 13px; border: 1px solid #e5eae2; border-radius: 15px; padding: 12px 15px; color: var(--ink); background: white; text-align: left; transition: border-color .2s, background .2s, transform .2s; }
+.market-shortcut:hover { transform: translateY(-1px); }
+.market-shortcut > span:nth-child(2) { display: grid; gap: 3px; flex: 1; }.market-shortcut strong { font-size: 13px; }.market-shortcut small { color: #7c8981; font-size: 10px; }
+.market-shortcut > b { color: var(--green); font-size: 17px; }.market-shortcut-emoji { display: grid; place-items: center; width: 36px; height: 36px; flex: 0 0 auto; border-radius: 12px; background: #eef4ea; font-size: 20px; }
+.market-shortcut-icon { width: 42px; height: 42px; }
+.tracking-receipt-button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }.tracking-receipt-button svg { width: 21px; height: 21px; }
+.order-tracking .tracking-node.current { color: var(--green-dark); font-weight: 700; }
+.order-tracking .tracking-node.current .tracking-step { outline: 3px solid #dfeedd; }
+.delivery-live { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; margin-top: 10px; border: 1px solid #dce8d9; border-radius: 11px; padding: 10px 12px; color: #35593c; background: #f2f7ef; font-size: 11px; }
+.delivery-live strong { font-size: 11px; }.delivery-live > span { color: var(--green-dark); font-weight: 800; text-align: right; }
+.delivery-live p { grid-column: 1 / -1; margin: 3px 0 0; border-top: 1px solid #dce8d9; padding-top: 7px; color: #236994; font-weight: 700; }
+.delivery-live p[hidden] { display: none; }
+.receipt-driver { display: inline-block; margin-top: 4px; color: #456b4c; }
+.driver-page-grid { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); align-items: start; gap: 16px; }
+.driver-signup-card, .driver-roster-card { padding: 20px; }.driver-signup-card .panel-heading, .driver-roster-card .panel-heading { margin-bottom: 15px; }
+.driver-roster { display: grid; gap: 9px; }.daily-driver-card { display: flex; align-items: center; gap: 10px; border: 1px solid #e8ede5; border-radius: 12px; padding: 10px; background: #fcfdfa; }
+.driver-vehicle-mark { display: grid; place-items: center; width: 38px; height: 38px; flex: 0 0 auto; border-radius: 12px; background: #eff4eb; font-size: 19px; }
+.daily-driver-card > div { display: grid; gap: 2px; min-width: 0; flex: 1; }.daily-driver-card strong { font-size: 12px; }.daily-driver-card small { color: #7c8981; font-size: 10px; }
+.driver-status { border-radius: 50px; padding: 4px 7px; color: #376444; background: #eaf3e8; font-size: 9px; font-weight: 700; white-space: nowrap; }.driver-status.registered { color: #356b8b; background: #e9f4f9; }
+.driver-local-note { margin: 13px 0 0; border-top: 1px solid #edf0eb; padding-top: 11px; color: #7c8981; font-size: 10px; }
+
+@media (max-width: 1000px) {
+  .track-shortcut-copy { display: none; }
+  .track-shortcut { width: 42px; justify-content: center; padding: 3px; }
+}
+@media (max-width: 760px) {
+  .header-actions { gap: 4px; }
+  .track-shortcut { width: 38px; min-height: 39px; }
+  .track-shortcut-icon { width: 32px; height: 32px; }
+  .track-shortcut-icon svg { width: 24px; height: 24px; }
+  .market-shortcuts { grid-template-columns: 1fr; gap: 8px; margin-bottom: 22px; }
+  .market-shortcut { min-height: 65px; padding: 9px 11px; }
+  .driver-page-grid { grid-template-columns: 1fr; }
+  .driver-signup-card, .driver-roster-card { padding: 15px; }
+  .delivery-live { grid-template-columns: 1fr; }
+  .delivery-live > span { text-align: left; }
+  .order-tracking { overflow-x: auto; padding-bottom: 4px; }
+  .tracking-node { min-width: 44px; }
+}
+@media (max-width: 420px) {
+  .tracking-receipt-button { font-size: 11px; gap: 5px; }
+  .daily-driver-card { align-items: flex-start; }
+  .driver-status { margin-left: auto; }
+}

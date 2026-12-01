@@ -8,6 +8,8 @@
   <title>Marché Frais — Le marché de Kinshasa, en un panier</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
   <script src="./app.js" defer></script>
 </head>
 <body>
@@ -20,6 +22,7 @@
     <nav class="main-nav" aria-label="Navigation principale">
       <button class="nav-link active" type="button" data-view-link="store">Le marché</button>
       <button class="nav-link" type="button" data-view-link="customer">Mon compte</button>
+      <button class="nav-link" type="button" data-view-link="couriers">Livraison</button>
       <button class="nav-link" type="button" data-view-link="seller">Espace vendeur</button>
       <button class="nav-link" type="button" data-view-link="admin">Administration</button>
     </nav>
@@ -110,6 +113,28 @@
       <div class="commission-note"><span class="commission-icon">%</span><div><strong>Commission de démonstration : 5 %</strong><p>Calculée sur le montant des produits de la sous-commande. Exemple : 30 000 FC de ventes → 1 500 FC de commission et 28 500 FC pour le vendeur, hors autres frais éventuels.</p></div></div>
     </section>
 
+    <section class="view dashboard-view page-wrap" id="view-couriers" aria-labelledby="couriers-title" hidden>
+      <div class="dashboard-heading"><div><p class="eyebrow">LIVRAISON · KINSHASA</p><h1 id="couriers-title">Les livreurs du jour<span class="heading-dot">.</span></h1><p>Choisissez un véhicule, estimez la distance et suivez chaque étape de la course.</p></div><span class="demo-tag" id="courier-today">Tarifs de démonstration</span></div>
+      <div class="commission-note delivery-notice"><span class="commission-icon">i</span><div><strong>Parcours test : commande → préparation → départ → livraison</strong><p>Le paiement Mobile Money affiche une confirmation fictive sans débit. Dans « Espace vendeur », prépare la boutique Chez Maman Grâce ; pour les autres boutiques du panier multi-vendeurs, utilise les boutons de préparation ici, puis confirme le départ et la livraison.</p><p>Distances et prix sont des exemples : la démo ne calcule pas l’itinéraire sur la carte.</p></div></div>
+      <div class="panel-card map-panel">
+        <div class="panel-heading"><div><p class="eyebrow">REPÈRES DE KINSHASA</p><h2>Marchés, vendeurs et chaîne du froid</h2><p class="section-subtitle">Cliquez sur un point pour voir les produits de démo, les adresses trouvées ou les repères approximatifs.</p></div></div>
+        <div class="map-filter-row" role="group" aria-label="Filtrer les lieux sur la carte">
+          <button type="button" class="map-filter active" data-map-filter="all">Tout voir</button>
+          <button type="button" class="map-filter" data-map-filter="market">Marchés</button>
+          <button type="button" class="map-filter" data-map-filter="cold">Chambres froides</button>
+          <button type="button" class="map-filter" data-map-filter="demo">Vendeurs et produits démo</button>
+        </div>
+        <div class="map-layout"><div class="kinshasa-map" id="kinshasa-map" role="application" aria-label="Carte interactive des marchés et services frigorifiques de Kinshasa"><div class="map-fallback" id="map-fallback">La carte nécessite une connexion Internet.</div></div><div class="map-location-list" id="map-location-list" aria-label="Liste des lieux de la carte"></div></div>
+        <div class="map-legend"><span><i class="map-dot market-dot"></i>Marché connu</span><span><i class="map-dot cold-dot"></i>Chambre froide / service froid</span><span><i class="map-dot demo-dot"></i>Vendeur démo</span></div>
+        <p class="map-caveat">Les emplacements de marché viennent de sources publiques et OpenStreetMap. Les étals, vendeurs et produits de démonstration sont fictifs. Pour plusieurs chambres froides, l'adresse publique ne donne pas de coordonnées GPS exactes : leur épingle est un repère de quartier à confirmer avant déplacement. La liste n'est pas exhaustive.</p>
+        <p class="map-attribution-note">Carte © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noreferrer">OpenStreetMap contributors</a>. La carte charge les tuiles depuis OpenStreetMap ; leur disponibilité dépend de son service public.</p>
+      </div>
+      <div class="panel-card courier-quote-panel"><div class="panel-heading"><div><p class="eyebrow">SIMULATEUR DE TARIF</p><h2>Combien coûterait le trajet ?</h2></div></div><div class="courier-quote-controls"><label class="field-label">Distance estimée (km)<input id="courier-quote-distance" type="number" min="1" max="40" step="1" value="5"></label><label class="field-label">Nombre de boutiques à récupérer<select id="courier-quote-stops"><option value="1">1 boutique</option><option value="2">2 boutiques</option><option value="3" selected>3 boutiques</option><option value="4">4 boutiques</option><option value="5">5 boutiques</option></select></label></div><div class="courier-tariff-grid" id="courier-tariff-grid"></div></div>
+      <div class="section-heading compact-heading"><div><p class="eyebrow">SUIVI DES COURSES</p><h2>Commandes à livrer</h2><p class="section-subtitle">Après la préparation des vendeurs, le livreur fait avancer le statut.</p></div></div>
+      <div class="courier-orders" id="courier-orders"></div>
+      <div class="empty-panel" id="courier-empty"><span>🚲</span><h3>Aucune course aujourd'hui</h3><p>Les commandes en livraison apparaîtront ici après validation du panier.</p></div>
+    </section>
+
     <section class="view dashboard-view page-wrap" id="view-admin" aria-labelledby="admin-title" hidden>
       <div class="dashboard-heading"><div><p class="eyebrow">ADMINISTRATION · DÉMO</p><h1 id="admin-title">Vue d’ensemble<span class="heading-dot">.</span></h1><p>Les chiffres ci-dessous proviennent uniquement de cette démonstration locale.</p></div><span class="demo-tag">Données locales, non partagées</span></div>
       <div class="stat-grid admin-stat-grid" id="admin-stats"></div>
@@ -125,16 +150,25 @@
     <div class="drawer-header"><div><p class="eyebrow">UN SEUL PANIER</p><h2 id="cart-title">Mon marché</h2></div><button class="close-button" id="close-cart" type="button" aria-label="Fermer le panier">×</button></div>
     <div class="drawer-scroll"><div class="cart-empty" id="cart-empty"><span>🧺</span><h3>Ton panier est vide</h3><p>Ajoute tes produits préférés depuis les étals.</p><button class="text-button" id="browse-market" type="button">Retourner au marché</button></div><div id="cart-lines"></div>
       <div class="checkout-options hidden" id="checkout-options">
-        <div class="checkout-section-title"><span>01</span><strong>Comment veux-tu recevoir ta commande ?</strong></div>
-        <label class="choice-card"><input type="radio" name="delivery-mode" value="delivery" checked><span class="choice-mark"></span><span class="choice-text"><strong>Livraison à domicile</strong><small>Frais indicatifs de 2 500 FC par vendeur</small></span><span class="choice-icon">⌂</span></label>
+        <div class="checkout-section-title"><span>01</span><strong>Coordonnées du destinataire</strong></div>
+        <p class="checkout-demo-note">Pour la démo, utilise des informations fictives. Elles restent dans ce navigateur.</p>
+        <label class="field-label">Nom complet<input id="checkout-name" type="text" autocomplete="name" maxlength="60" placeholder="Ex. Grâce Mbuyi" required></label>
+        <label class="field-label checkout-phone-label">Téléphone<input id="checkout-phone" type="tel" autocomplete="tel" maxlength="24" placeholder="Ex. +243 000 000 000" required></label>
+        <div class="checkout-section-title"><span>02</span><strong>Comment recevoir la commande ?</strong></div>
+        <label class="choice-card"><input type="radio" name="delivery-mode" value="delivery" checked><span class="choice-mark"></span><span class="choice-text"><strong>Livraison à domicile</strong><small>Choisis un livreur et renseigne une distance estimée</small></span><span class="choice-icon">⌂</span></label>
         <label class="choice-card"><input type="radio" name="delivery-mode" value="pickup"><span class="choice-mark"></span><span class="choice-text"><strong>Retrait chez le vendeur</strong><small>Retrait séparé auprès de chaque boutique</small></span><span class="choice-icon">↗</span></label>
         <label class="field-label address-field" id="address-field">Adresse de livraison<textarea id="delivery-address" rows="2" placeholder="Quartier, commune, repère…"></textarea></label>
-        <div class="checkout-section-title payment-heading"><span>02</span><strong>Mode de paiement (simulé)</strong></div>
-        <label class="select-label"><span class="sr-only">Mode de paiement de démonstration</span><select id="payment-method"><option value="Mobile Money (simulation)">Mobile Money (simulation)</option><option value="Paiement à la livraison (simulation)">Paiement à la livraison (simulation)</option></select><span class="select-chevron">⌄</span></label>
-        <p class="payment-note">Aucun paiement ne sera effectué. L’intégration Mobile Money est prévue pour une version ultérieure.</p>
+        <div class="delivery-fields" id="delivery-fields">
+          <div class="form-row delivery-input-row"><label class="field-label">Distance estimée<input id="delivery-distance" type="number" min="1" max="40" step="1" value="5" inputmode="numeric"></label><label class="field-label">Livreur du jour<select id="delivery-courier"></select></label></div>
+          <p class="distance-note" id="distance-note">Distance en kilomètres, saisie pour la démonstration. Le tarif s'actualise dans le total.</p>
+        </div>
+        <div class="checkout-section-title payment-heading"><span>03</span><strong>Mode de paiement</strong></div>
+        <label class="select-label"><span class="sr-only">Mode de paiement</span><select id="payment-method"><option value="M-Pesa (simulation)">M-Pesa (simulation)</option><option value="Airtel Money (simulation)">Airtel Money (simulation)</option><option value="Orange Money (simulation)">Orange Money (simulation)</option><option value="Afrimoney (simulation)">Afrimoney (simulation)</option><option value="Paiement sur place">Paiement sur place (livraison ou retrait)</option></select><span class="select-chevron">⌄</span></label>
+        <p class="payment-note" id="payment-note">Simulation seulement : aucun compte Mobile Money n'est contacté et aucun débit n'est effectué.</p>
+        <label class="field-label order-note-label">Note pour le vendeur (facultatif)<textarea id="order-note" rows="2" maxlength="200" placeholder="Ex. Appeler à l'arrivée"></textarea></label>
       </div>
     </div>
-    <div class="drawer-footer" id="drawer-footer"><div class="price-line"><span>Sous-total produits</span><strong id="cart-subtotal">0 FC</strong></div><div class="price-line"><span>Livraison estimée</span><strong id="cart-delivery">0 FC</strong></div><div class="price-line total-line"><span>Total de la commande</span><strong id="cart-total">0 FC</strong></div><p class="drawer-commission">La commission de 5 % est prélevée sur chaque vente vendeur ; elle n’est pas ajoutée au panier.</p><button class="primary-button checkout-button" id="checkout-button" type="button" disabled>Valider la commande</button><p class="secure-note">🔒 Simulation locale · Aucun paiement réel</p></div>
+    <div class="drawer-footer" id="drawer-footer"><div class="price-line"><span>Sous-total produits</span><strong id="cart-subtotal">0 FC</strong></div><div class="price-line"><span>Transport estimé</span><strong id="cart-delivery">0 FC</strong></div><div class="price-line total-line"><span>Total de la commande</span><strong id="cart-total">0 FC</strong></div><p class="drawer-commission">La commission vendeur de 5 % n'est pas ajoutée au panier. Le transport dépend du livreur, de la distance et des boutiques.</p><button class="primary-button checkout-button" id="checkout-button" type="button" disabled>Payer en démo et commander</button><p class="secure-note">🔒 Démo locale · Aucun paiement réel</p></div>
   </aside>
 
   <dialog class="modal" id="compare-modal" aria-labelledby="compare-title"><div class="modal-header"><div><p class="eyebrow">COMPARER LES OFFRES</p><h2 id="compare-title">Même produit, plusieurs vendeurs</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><div class="compare-content" id="compare-content"></div></dialog>

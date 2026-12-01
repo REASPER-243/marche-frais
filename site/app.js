@@ -119,7 +119,7 @@ function renderCart() {
   $$('[data-minus]',lines).forEach(button=>button.addEventListener('click',()=>changeQuantity(button.dataset.minus,-1)));
   $$('[data-plus]',lines).forEach(button=>button.addEventListener('click',()=>changeQuantity(button.dataset.plus,1)));
   const subtotal=cartEntries().reduce((sum,{product,qty})=>sum+product.price*qty,0), deliveryMode=$('input[name="delivery-mode"]:checked')?.value||'delivery';
-  const delivery=deliveryMode==='pickup'?0:deliveryQuote($('#delivery-courier').value||checkoutDraft.courier,$('#delivery-distance').value||checkoutDraft.distance,groups.size);
+  const delivery=unitsInCart()===0||deliveryMode==='pickup'?0:deliveryQuote($('#delivery-courier').value||checkoutDraft.courier,$('#delivery-distance').value||checkoutDraft.distance,groups.size);
   $('#cart-subtotal').textContent=money(subtotal); $('#cart-delivery').textContent=money(delivery); $('#cart-total').textContent=money(subtotal+delivery); $('#checkout-button').disabled=unitsInCart()===0;
   const pickup=deliveryMode==='pickup'; $('#address-field').classList.toggle('hidden',pickup); $('#delivery-fields').classList.toggle('hidden',pickup);
   if($('#distance-note')) $('#distance-note').textContent=`Tarif démo : frais de base + tarif/km × ${validDistance($('#delivery-distance').value||checkoutDraft.distance)} km${groups.size>1?` + arrêts de ${groups.size} boutiques`:''}.`;

@@ -210,7 +210,8 @@ function renderCourierOrders() {
     article.innerHTML=`<div class="courier-order-head"><div><span class="order-id">${safe(order.id)}</span><h3>${safe(order.customer)}</h3><small>${safe(order.address)}</small></div><span class="status-pill">${safe(order.status)}</span></div><div class="courier-order-info"><span>${safe(order.courier?.name||'Livreur non choisi')} · ${safe(order.courier?.vehicle||'')} · ${Number(order.courier?.distanceKm||0)} km</span><strong>${money(order.delivery)} transport</strong></div><div class="courier-vendor-stops">${order.suborders.map(sub=>`<span class="vendor-stop ${sub.status==='Prête'?'ready':''}">${sub.status==='Prête'?'✓':'•'} ${safe(sub.seller)} · ${safe(sub.location)}</span>${sub.status!=='Prête'&&order.trackingStep===1?`<button class="vendor-ready-button" type="button" data-sub-ready="${safe(order.id)}|${safe(sub.id)}">Simuler : ${safe(sub.seller)} a préparé</button>`:''}`).join('')}</div>`;
     if(order.trackingStep===1) article.insertAdjacentHTML('beforeend',`<p class="courier-hint">${ready?'Tous les vendeurs ont terminé. Le livreur peut partir.':'En attente de préparation par tous les vendeurs.'}</p>`);
     const action=document.createElement('button'); action.type='button'; action.className='primary-button small-button';
-    if(order.trackingStep<2) { action.textContent='Confirmer le départ du livreur'; action.disabled=!ready; action.addEventListener('click',()=>updateOrderStage(order,3)); }
+    if(order.trackingStep<2) { action.textContent='En attente des vendeurs'; action.disabled=true; }
+    else if(order.trackingStep===2) { action.textContent='Confirmer le départ du livreur'; action.addEventListener('click',()=>updateOrderStage(order,3)); }
     else { action.textContent='Confirmer la livraison'; action.addEventListener('click',()=>updateOrderStage(order,4)); }
     article.append(action); container.append(article);
   });

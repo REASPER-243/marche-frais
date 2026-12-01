@@ -139,8 +139,8 @@ function buildOrder() {
   if(!checkoutDraft.name) { $('#checkout-name').focus(); return showToast('Saisis le nom du destinataire.'); }
   if(checkoutDraft.phone.replace(/\D/g,'').length<8) { $('#checkout-phone').focus(); return showToast('Saisis un numéro de téléphone de démonstration valide.'); }
   if(deliveryMode==='delivery'&&!address) { $('#delivery-address').focus(); return showToast('Ajoute une adresse ou choisis le retrait.'); }
-  const groups=cartGroups(), suborders=[];
-  groups.forEach((rows,seller,index)=>{ const subtotal=rows.reduce((sum,row)=>sum+row.product.price*row.qty,0), commission=Math.round(subtotal*.05); suborders.push({id:`S${index+1}`,seller,location:rows[0].product.location,items:rows.map(({product,qty})=>({id:product.id,name:product.name,qty,unit:product.unit,price:product.price,emoji:product.emoji})),subtotal,commission,payout:subtotal-commission,status:'À préparer'}); });
+  const groups=cartGroups(), suborders=[]; let suborderNumber=0;
+  groups.forEach((rows,seller)=>{ const subtotal=rows.reduce((sum,row)=>sum+row.product.price*row.qty,0), commission=Math.round(subtotal*.05); suborders.push({id:`S${++suborderNumber}`,seller,location:rows[0].product.location,items:rows.map(({product,qty})=>({id:product.id,name:product.name,qty,unit:product.unit,price:product.price,emoji:product.emoji})),subtotal,commission,payout:subtotal-commission,status:'À préparer'}); });
   const subtotal=suborders.reduce((sum,sub)=>sum+sub.subtotal,0), courier=deliveryMode==='delivery'?courierById($('#delivery-courier').value||checkoutDraft.courier):null, distanceKm=deliveryMode==='delivery'?validDistance($('#delivery-distance').value||checkoutDraft.distance):0;
   const delivery=deliveryMode==='delivery'?deliveryQuote(courier.id,distanceKm,suborders.length):0, payment=$('#payment-method').value;
   const onlinePayment=payment!=='Paiement sur place';

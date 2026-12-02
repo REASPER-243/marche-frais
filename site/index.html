@@ -7,10 +7,11 @@
   <meta name="description" content="Une marketplace alimentaire de démonstration à Kinshasa : plusieurs vendeurs, un panier commun, des prix en francs congolais.">
   <title>Marché Frais — Le marché de Kinshasa, en un panier</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=delivery-2m30-20261201">
+  <link rel="stylesheet" href="./styles.css?v=communes-catalogue-20261202-v2">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-  <script src="./app.js?v=delivery-2m30-20261201" defer></script>
+  <script src="./catalog.js?v=communes-catalogue-20261202-v2" defer></script>
+  <script src="./app.js?v=communes-catalogue-20261202-v2" defer></script>
 </head>
 <body>
   <div class="announcement"><span class="announcement-dot"></span> Projet de démonstration · Kinshasa · Prix en FC</div>
@@ -41,6 +42,11 @@
           <p class="eyebrow"><span class="eyebrow-line"></span> LES BONS PRODUITS, PRÈS DE CHEZ VOUS</p>
           <h1 id="hero-title">Le marché de<br><em>Kinshasa,</em><br>dans un seul panier.</h1>
           <p class="hero-intro">Fruits, poissons, viande et produits du pays. Choisissez vos vendeurs préférés et validez tout en une seule fois.</p>
+          <div class="commune-picker hero-commune-picker" id="commune-picker">
+            <label class="commune-select-label" for="commune-select"><span class="commune-pin" aria-hidden="true">⌖</span><span><strong>Choisis d’abord ta commune</strong><small>Les boutiques et produits affichés dépendront de cette zone.</small></span></label>
+            <div class="commune-picker-controls"><select id="commune-select" aria-label="Choisir une commune de Kinshasa"><option value="">Sélectionner une commune</option></select><button class="primary-button" id="choose-commune" type="button">Voir le marché</button></div>
+            <p class="commune-picker-footnote">Démo : 30 vendeurs et 180 offres par commune · profils fictifs.</p>
+          </div>
           <form class="search-box" id="search-form" role="search">
             <span class="search-icon" aria-hidden="true">⌕</span>
             <label class="sr-only" for="search-input">Rechercher un produit ou un vendeur</label>
@@ -50,10 +56,11 @@
           <div class="hero-proof"><span class="proof-avatars" aria-hidden="true"><b>🍌</b><b>🐟</b><b>🥬</b></span><span><strong>Un panier commun</strong><br><small>Plusieurs boutiques, une seule commande</small></span></div>
         </div>
         <div class="hero-visual">
-          <img class="hero-photo" src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=1200&q=85" alt="Étals colorés de fruits et légumes frais" loading="eager">
+          <img class="hero-photo" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Fruits_in_Kinshasa.jpg/960px-Fruits_in_Kinshasa.jpg" alt="Fruits vendus à Kinshasa" loading="eager">
           <div class="hero-photo-shade"></div>
           <div class="hero-note"><span class="note-icon">✳</span><span><strong>Le marché se rassemble</strong><small>Des vendeurs indépendants, réunis ici.</small></span></div>
           <div class="hero-stamp"><span>Frais</span><span>local</span><span>ensemble</span></div>
+          <a class="hero-photo-credit" href="https://commons.wikimedia.org/wiki/File:Fruits_in_Kinshasa.jpg" target="_blank" rel="noreferrer">Photo de fruits à Kinshasa : OussamaHamama · CC BY-SA 4.0</a>
         </div>
       </div>
 
@@ -70,22 +77,29 @@
       </div>
 
       <section class="market-section page-wrap" id="marche" aria-labelledby="market-title">
-        <div class="section-heading">
-          <div><p class="eyebrow">LES ÉTALS DU JOUR</p><h2 id="market-title">À découvrir au marché<span class="heading-dot">.</span></h2><p class="section-subtitle">Des vendeurs différents, réunis au même endroit.</p></div>
-          <label class="sort-select">Trier par <select id="sort-select" aria-label="Trier les produits"><option value="featured">Notre sélection</option><option value="price-asc">Prix : croissant</option><option value="price-desc">Prix : décroissant</option></select></label>
+        <div class="commune-market-wrap" id="commune-market-wrap" hidden>
+          <div class="commune-market-summary"><div><p class="eyebrow">TON MARCHÉ DE PROXIMITÉ</p><h2 id="market-title">Le marché de ta commune<span class="heading-dot">.</span></h2><p class="section-subtitle" id="commune-offer-summary"></p></div><button class="outline-button small-button" type="button" id="change-commune">Changer de commune</button></div>
+          <div class="price-source-note"><strong>Prix transparents en FC.</strong> Les tarifs des boutiques et leurs stocks sont fictifs pour la démo. Certains prix repères de chambres froides sont comparés aux relevés publics. <a href="https://acp.cd/business/kinshasa-hausse-des-prix-de-plusieurs-surgeles-sur-le-marche/" target="_blank" rel="noreferrer">ACP · relevé du 27 octobre 2026</a> · <a href="https://economie.gouv.cd/services/evolution-des-prix?produit=24303050001&province=164&vue=sites" target="_blank" rel="noreferrer">Ministère · prix à Kinshasa, 23–29 novembre 2026</a>.</div>
+          <div class="section-heading">
+            <div><p class="eyebrow">LES ÉTALS DU JOUR</p><h2>À découvrir au marché<span class="heading-dot">.</span></h2><p class="section-subtitle">Compare les offres des vendeurs fictifs de cette commune.</p></div>
+            <label class="sort-select">Trier par <select id="sort-select" aria-label="Trier les produits"><option value="featured">Notre sélection</option><option value="price-asc">Prix : croissant</option><option value="price-desc">Prix : décroissant</option></select></label>
+          </div>
+          <div class="category-bar" id="category-bar" aria-label="Catégories de produits">
+            <button class="category-chip active" type="button" data-category="Tous">Tout voir <span id="all-count">0</span></button>
+            <button class="category-chip" type="button" data-category="Fruits et légumes"><span>🥬</span> Fruits & légumes <b data-category-count="Fruits et légumes">0</b></button>
+            <button class="category-chip" type="button" data-category="Poissons et produits de la mer"><span>🐟</span> Poissons & mer <b data-category-count="Poissons et produits de la mer">0</b></button>
+            <button class="category-chip" type="button" data-category="Viandes et volailles"><span>🍗</span> Viandes & volailles <b data-category-count="Viandes et volailles">0</b></button>
+            <button class="category-chip" type="button" data-category="Céréales et produits agricoles"><span>🌾</span> Céréales & récoltes <b data-category-count="Céréales et produits agricoles">0</b></button>
+            <button class="category-chip" type="button" data-category="Produits frais et congelés"><span>🥛</span> Frais & congelés <b data-category-count="Produits frais et congelés">0</b></button>
+            <button class="category-chip" type="button" data-category="Autres produits alimentaires"><span>🍯</span> Autres produits <b data-category-count="Autres produits alimentaires">0</b></button>
+          </div>
+          <div class="market-feedback" id="market-feedback" aria-live="polite"></div>
+          <div class="product-grid" id="product-grid"></div>
+          <div class="empty-state hidden" id="empty-products"><span>⌕</span><h3>Aucun produit trouvé</h3><p>Essaie un autre mot ou choisis une autre catégorie.</p><button class="text-button" id="reset-filters" type="button">Réinitialiser la recherche</button></div>
+          <details class="commune-vendor-directory"><summary><span><strong id="vendor-directory-title">Les vendeurs de cette commune</strong><small id="vendor-directory-subtitle">30 boutiques fictives, dont des chambres froides et des étals.</small></span><b>Voir la liste</b></summary><div class="vendor-directory-grid" id="commune-vendors"></div></details>
+          <p class="photo-and-demo-note">Photos réelles de Kinshasa et de produits alimentaires, publiées sous les licences indiquées par leurs auteurs. Elles servent d’illustration et ne montrent pas le lot exact du vendeur. Ouvre le crédit sous chaque photo pour consulter sa source et sa licence.</p>
         </div>
-        <div class="category-bar" id="category-bar" aria-label="Catégories de produits">
-          <button class="category-chip active" type="button" data-category="Tous">Tout voir <span id="all-count">0</span></button>
-          <button class="category-chip" type="button" data-category="Fruits et légumes"><span>🥬</span> Fruits & légumes</button>
-          <button class="category-chip" type="button" data-category="Poissons et produits de la mer"><span>🐟</span> Poissons & mer</button>
-          <button class="category-chip" type="button" data-category="Viandes et volailles"><span>🍗</span> Viandes & volailles</button>
-          <button class="category-chip" type="button" data-category="Céréales et produits agricoles"><span>🌾</span> Céréales & récoltes</button>
-          <button class="category-chip" type="button" data-category="Produits frais et congelés"><span>🥛</span> Frais & congelés</button>
-          <button class="category-chip" type="button" data-category="Autres produits alimentaires"><span>🍯</span> Autres produits</button>
-        </div>
-        <div class="market-feedback" id="market-feedback" aria-live="polite"></div>
-        <div class="product-grid" id="product-grid"></div>
-        <div class="empty-state hidden" id="empty-products"><span>⌕</span><h3>Aucun produit trouvé</h3><p>Essaie un autre mot ou choisis une autre catégorie.</p><button class="text-button" id="reset-filters" type="button">Réinitialiser la recherche</button></div>
+        <div class="commune-prompt" id="commune-prompt"><span>⌖</span><h3>Choisis une commune pour voir ses boutiques</h3><p>Chaque commune a son propre catalogue de démonstration, avec 30 vendeurs et 180 offres locales.</p></div>
       </section>
 
       <section class="how-section">
@@ -111,7 +125,7 @@
 
     <section class="view dashboard-view page-wrap" id="view-seller" aria-labelledby="seller-title" hidden>
       <div class="dashboard-heading"><div><p class="eyebrow">ESPACE VENDEUR · DÉMO</p><h1 id="seller-title">La boutique<span class="heading-dot">.</span></h1><p>Une vue de démonstration pour gérer produits, stocks et commandes.</p></div><span class="demo-tag">Profil fictif</span></div>
-      <div class="seller-profile"><div class="seller-avatar">MG</div><div class="seller-profile-main"><p class="eyebrow">BOUTIQUE SÉLECTIONNÉE</p><h2>Chez Maman Grâce</h2><p>Matete, Kinshasa <span class="separator-dot">·</span> Profil vendeur de démonstration</p></div><div class="seller-profile-actions"><span class="verified-pill"><span>✓</span> Vendeur validé (démo)</span><button class="outline-button small-button" id="edit-seller-profile" type="button">Modifier le profil</button></div></div>
+      <div class="seller-profile"><div class="seller-avatar">MG</div><div class="seller-profile-main"><p class="eyebrow">BOUTIQUE SÉLECTIONNÉE</p><h2 id="seller-demo-name">Primeur de démonstration</h2><p id="seller-demo-location">Choisis une commune · Profil vendeur fictif</p></div><div class="seller-profile-actions"><span class="verified-pill"><span>✓</span> Vendeur démo</span><button class="outline-button small-button" id="edit-seller-profile" type="button">Modifier le profil</button></div></div>
       <div class="stat-grid" id="seller-stats"></div>
       <div class="seller-columns">
         <div class="panel-card seller-products-panel"><div class="panel-heading"><div><p class="eyebrow">MON CATALOGUE</p><h2>Mes produits</h2></div><button class="outline-button small-button" id="show-add-product" type="button">+ Ajouter un produit</button></div><div id="seller-products" class="seller-product-list"></div></div>
@@ -166,12 +180,14 @@
     </section>
   </main>
 
-  <footer class="site-footer"><div class="page-wrap footer-inner"><a class="brand footer-brand" href="#accueil" data-view-link="store"><span class="brand-mark">mf</span><span class="brand-copy"><strong>marché<span>frais</span></strong><small>LE MARCHÉ À PORTÉE DE MAIN</small></span></a><p>Un projet de marketplace alimentaire multi-vendeurs.<br><span>Démo locale · Aucun paiement réel · Aucun service Google connecté</span></p><button type="button" class="footer-link" data-view-link="admin">À propos du prototype</button></div></footer>
+  <footer class="site-footer"><div class="page-wrap footer-inner"><a class="brand footer-brand" href="#accueil" data-view-link="store"><span class="brand-mark">mf</span><span class="brand-copy"><strong>marché<span>frais</span></strong><small>LE MARCHÉ À PORTÉE DE MAIN</small></span></a><p>Un projet de marketplace alimentaire multi-vendeurs.<br><span>Démo locale · Aucun paiement réel · Aucun service Google connecté</span><br><span>Crédits et licences des photos visibles sous chaque image.</span></p><button type="button" class="footer-link" data-view-link="admin">À propos du prototype</button></div></footer>
+
+  <button class="cart-fab" id="open-cart-floating" type="button" aria-label="Ouvrir mon panier flottant" title="Ouvrir le panier"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h5l4 22h19l5-16H16"/><circle cx="21" cy="38" r="3"/><circle cx="35" cy="38" r="3"/><path class="cart-fab-spark" d="M35 7v5m-2.5-2.5h5"/></svg><span class="cart-fab-count" id="cart-fab-count">0</span></button>
 
   <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
   <aside class="cart-drawer" id="cart-drawer" aria-labelledby="cart-title" aria-hidden="true">
     <div class="drawer-header"><div><p class="eyebrow">UN SEUL PANIER</p><h2 id="cart-title">Mon marché</h2></div><button class="close-button" id="close-cart" type="button" aria-label="Fermer le panier">×</button></div>
-    <div class="drawer-scroll"><div class="cart-empty" id="cart-empty"><span>🧺</span><h3>Ton panier est vide</h3><p>Ajoute tes produits préférés depuis les étals.</p><button class="text-button" id="browse-market" type="button">Retourner au marché</button></div><div id="cart-lines"></div>
+    <div class="drawer-scroll"><p class="cart-commune-note" id="cart-commune-note">Choisis une commune avant d’ajouter des articles.</p><div class="cart-empty" id="cart-empty"><span>🧺</span><h3>Ton panier est vide</h3><p>Ajoute tes produits préférés depuis les étals.</p><button class="text-button" id="browse-market" type="button">Retourner au marché</button></div><div id="cart-lines"></div>
       <div class="checkout-options hidden" id="checkout-options">
         <div class="checkout-section-title"><span>01</span><strong>Coordonnées du destinataire</strong></div>
         <p class="checkout-demo-note">Pour la démo, utilise des informations fictives. Elles restent dans ce navigateur.</p>
@@ -198,13 +214,13 @@
   <dialog class="modal" id="account-modal" aria-labelledby="account-modal-title"><div class="modal-header"><div><p class="eyebrow">ESPACE CLIENT · DÉMO</p><h2 id="account-modal-title">Ton compte du marché</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><p class="modal-description">Crée un profil de démonstration enregistré uniquement dans ce navigateur. Aucun mot de passe ni paiement n’est demandé.</p><form id="account-form" class="stack-form"><label class="field-label">Ton nom<input type="text" id="account-name" required maxlength="60" placeholder="Ex. Grâce Mbuyi"></label><label class="field-label">Téléphone (facultatif)<input type="tel" id="account-phone" maxlength="30" placeholder="Ex. +243 …"></label><button class="primary-button full-button" type="submit">Enregistrer mon profil</button></form></dialog>
   <dialog class="modal" id="product-modal" aria-labelledby="product-modal-title"><div class="modal-header"><div><p class="eyebrow">CATALOGUE VENDEUR</p><h2 id="product-modal-title">Ajouter un produit</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><form id="product-form" class="stack-form product-form"><label class="field-label">Nom du produit<input id="new-product-name" name="name" required maxlength="70" placeholder="Ex. Manioc frais"></label><div class="form-row"><label class="field-label">Catégorie<select id="new-product-category" name="category" required><option>Fruits et légumes</option><option>Poissons et produits de la mer</option><option>Viandes et volailles</option><option>Céréales et produits agricoles</option><option>Produits frais et congelés</option><option>Autres produits alimentaires</option></select></label><label class="field-label">Unité de vente<input id="new-product-unit" name="unit" required maxlength="24" placeholder="kg, sac, botte…"></label></div><div class="form-row"><label class="field-label">Prix en FC<input id="new-product-price" name="price" type="number" min="1" step="1" required placeholder="5000"></label><label class="field-label">Stock disponible<input id="new-product-stock" name="stock" type="number" min="0" step="1" required placeholder="10"></label></div><label class="field-label">Photo du produit<input id="new-product-photo" type="file" accept="image/*"><small class="field-help">Photo enregistrée sur cet appareil pour la démonstration (max. 700 Ko).</small></label><button class="primary-button full-button" type="submit">Ajouter à ma boutique</button></form></dialog>
   <dialog class="modal" id="receipt-modal" aria-labelledby="receipt-title"><div class="receipt-success"><span class="success-mark">✓</span><p class="eyebrow">COMMANDE DE DÉMONSTRATION</p><h2 id="receipt-title">C’est noté !</h2><p class="modal-description">Une commande générale a été créée et répartie par vendeur.</p></div><div id="receipt-content" class="receipt-content"></div><div class="receipt-actions"><button class="outline-button" type="button" data-close-dialog>Continuer mes achats</button><button class="primary-button tracking-receipt-button" type="button" id="track-order-button"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M10 12h5l4 20h18l5-14H18"/><circle cx="22" cy="37" r="2.5"/><circle cx="35" cy="37" r="2.5"/><path class="track-clock" d="M34 9a7 7 0 1 1-7 7"/><path class="track-clock" d="M34 12v4l3 2"/></svg>Suivre cette commande</button></div></dialog>
-  <dialog class="modal" id="profile-modal" aria-labelledby="profile-modal-title"><div class="modal-header"><div><p class="eyebrow">BOUTIQUE DE DÉMONSTRATION</p><h2 id="profile-modal-title">Profil vendeur</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><p class="modal-description">Le profil affiché est fictif. Dans la vraie plateforme, les coordonnées vendeur seront validées avant publication.</p><div class="profile-detail"><span>Nom commercial</span><strong>Chez Maman Grâce</strong><span>Localisation</span><strong>Matete, Kinshasa</strong><span>Statut de démonstration</span><strong>Vendeur actif</strong></div></dialog>
+  <dialog class="modal" id="profile-modal" aria-labelledby="profile-modal-title"><div class="modal-header"><div><p class="eyebrow">BOUTIQUE DE DÉMONSTRATION</p><h2 id="profile-modal-title">Profil vendeur</h2></div><button class="close-button" type="button" data-close-dialog aria-label="Fermer">×</button></div><p class="modal-description">Le profil affiché est fictif. Dans la vraie plateforme, les coordonnées vendeur seront validées avant publication.</p><div class="profile-detail"><span>Nom commercial</span><strong id="seller-profile-name">Primeur de démonstration</strong><span>Localisation</span><strong id="seller-profile-location">Commune sélectionnée</strong><span>Statut de démonstration</span><strong>Vendeur démo</strong></div></dialog>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <template id="product-card-template">
     <article class="product-card">
       <div class="product-image-wrap"><img class="product-image" alt="" loading="lazy"><div class="image-placeholder" aria-hidden="true"></div><span class="product-badge"></span><button class="compare-button" type="button" aria-label="Comparer les vendeurs">Comparer</button></div>
-      <div class="product-card-body"><div class="product-category"></div><h3 class="product-name"></h3><div class="product-seller"><span class="seller-dot"></span><span class="seller-name"></span><span class="seller-location"></span></div><div class="product-card-bottom"><p class="product-price"></p><button class="add-button" type="button" aria-label="Ajouter au panier">+</button></div><div class="product-stock"></div></div>
+      <div class="product-card-body"><div class="product-category"></div><h3 class="product-name"></h3><div class="product-seller"><span class="seller-dot"></span><span class="seller-name"></span><span class="seller-location"></span></div><a class="photo-credit" target="_blank" rel="noreferrer" hidden></a><div class="product-card-bottom"><p class="product-price"></p><button class="add-button" type="button" aria-label="Ajouter au panier">+</button></div><div class="product-stock"></div><p class="price-reference"></p></div>
     </article>
   </template>
 

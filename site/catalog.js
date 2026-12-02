@@ -121,8 +121,8 @@
   const product = (id,name,category,price,unit,emoji,photo,priceSource='') => ({id,name,category,price,unit,emoji,photo:photos[id]?id:photo,priceSource});
   const products = [
     // Fruits et légumes — 16 références
-    product('plantain','Bananes vertes à bouillir ou à griller',categories[0],4500,'botte','🍌','plantain'),
-    product('banana-sweet','Bananes jaunes mûres à manger',categories[0],5000,'lot de 6','🍌','banana'),
+    product('plantain','Bananes plantain vertes — à bouillir ou à griller',categories[0],4500,'botte','🍌','plantain'),
+    product('banana-sweet','Bananes jaunes mûres — à manger',categories[0],5000,'lot de 6','🍌','banana'),
     product('oranges','Oranges',categories[0],6000,'lot de 6','🍊','orange'),
     product('mango','Mangues de saison',categories[0],5000,'lot de 3','🥭','fruits'),
     product('pineapple','Ananas',categories[0],6500,'pièce','🍍','fruits'),

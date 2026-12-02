@@ -108,9 +108,8 @@ function renderProducts() {
   if (!selectedCommune) return;
   list.forEach(p=>{
     const card=template.content.firstElementChild.cloneNode(true), img=$('.product-image',card), placeholder=$('.image-placeholder',card), offers=availableProducts().filter(o=>o.name===p.name).length;
-    img.alt=p.imageAlt||p.name; img.onerror=()=>{img.hidden=true; placeholder.classList.remove('has-image'); placeholder.textContent=p.emoji;}; img.onload=()=>{placeholder.classList.add('has-image');};
+    img.alt=p.imageAlt||p.name; img.onerror=()=>{img.hidden=true; placeholder.classList.remove('has-image');}; img.onload=()=>{placeholder.classList.add('has-image');};
     if(p.image) img.src=p.image; else {img.hidden=true; placeholder.textContent=p.emoji;}
-    const badge=$('.product-badge',card); badge.textContent=p.badge||''; badge.hidden=!p.badge;
     $('.product-category',card).textContent=shortCategory(p.category); $('.product-name',card).textContent=p.name; $('.seller-name',card).textContent=p.seller; $('.seller-location',card).textContent=`· ${p.location}`;
     $('.product-price',card).innerHTML=`${money(p.price)} <small>/ ${safe(p.unit)}</small>`;
     const photoCredit=$('.photo-credit',card);

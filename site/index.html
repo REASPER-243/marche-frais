@@ -7,11 +7,11 @@
   <meta name="description" content="Une marketplace alimentaire de démonstration à Kinshasa : plusieurs vendeurs, un panier commun, des prix en francs congolais.">
   <title>Marché Frais — Le marché de Kinshasa, en un panier</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=communes-catalogue-20261202-v2">
+  <link rel="stylesheet" href="./styles.css?v=photos-reelles-20261202-v1">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
   <script defer src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous"></script>
-  <script src="./catalog.js?v=communes-catalogue-20261202-v2" defer></script>
-  <script src="./app.js?v=communes-catalogue-20261202-v3" defer></script>
+  <script src="./catalog.js?v=photos-reelles-20261202-v1" defer></script>
+  <script src="./app.js?v=photos-reelles-20261202-v1" defer></script>
 </head>
 <body>
   <div class="announcement"><span class="announcement-dot"></span> Projet de démonstration · Kinshasa · Prix en FC</div>
@@ -97,7 +97,7 @@
           <div class="product-grid" id="product-grid"></div>
           <div class="empty-state hidden" id="empty-products"><span>⌕</span><h3>Aucun produit trouvé</h3><p>Essaie un autre mot ou choisis une autre catégorie.</p><button class="text-button" id="reset-filters" type="button">Réinitialiser la recherche</button></div>
           <details class="commune-vendor-directory"><summary><span><strong id="vendor-directory-title">Les vendeurs de cette commune</strong><small id="vendor-directory-subtitle">30 boutiques fictives, dont des chambres froides et des étals.</small></span><b>Voir la liste</b></summary><div class="vendor-directory-grid" id="commune-vendors"></div></details>
-          <p class="photo-and-demo-note">Photos réelles de Kinshasa et de produits alimentaires, publiées sous les licences indiquées par leurs auteurs. Elles servent d’illustration et ne montrent pas le lot exact du vendeur. Ouvre le crédit sous chaque photo pour consulter sa source et sa licence.</p>
+          <p class="photo-and-demo-note">Chaque produit a sa propre photo réelle, en grand format, avec son crédit et sa licence. Les images montrent le type de produit, pas le stock réel des vendeurs fictifs.</p>
         </div>
         <div class="commune-prompt" id="commune-prompt"><span>⌖</span><h3>Choisis une commune pour voir ses boutiques</h3><p>Chaque commune a son propre catalogue de démonstration, avec 30 vendeurs et 180 offres locales.</p></div>
       </section>
@@ -219,8 +219,8 @@
 
   <template id="product-card-template">
     <article class="product-card">
-      <div class="product-image-wrap"><img class="product-image" alt="" loading="lazy"><div class="image-placeholder" aria-hidden="true"></div><span class="product-badge"></span><button class="compare-button" type="button" aria-label="Comparer les vendeurs">Comparer</button></div>
-      <div class="product-card-body"><div class="product-category"></div><h3 class="product-name"></h3><div class="product-seller"><span class="seller-dot"></span><span class="seller-name"></span><span class="seller-location"></span></div><a class="photo-credit" target="_blank" rel="noreferrer" hidden></a><div class="product-card-bottom"><p class="product-price"></p><button class="add-button" type="button" aria-label="Ajouter au panier">+</button></div><div class="product-stock"></div><p class="price-reference"></p></div>
+      <div class="product-image-wrap"><img class="product-image" alt="" loading="lazy" decoding="async"><div class="image-placeholder" aria-hidden="true"></div></div>
+      <div class="product-card-body"><div class="product-category"></div><h3 class="product-name"></h3><div class="product-seller"><span class="seller-dot"></span><span class="seller-name"></span><span class="seller-location"></span><button class="compare-button" type="button" aria-label="Comparer les vendeurs">Comparer</button></div><a class="photo-credit" target="_blank" rel="noreferrer" hidden></a><div class="product-card-bottom"><p class="product-price"></p><button class="add-button" type="button" aria-label="Ajouter au panier">+</button></div><div class="product-stock"></div><p class="price-reference"></p></div>
     </article>
   </template>
 

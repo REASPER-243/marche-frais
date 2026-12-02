@@ -1,11 +1,11 @@
 {
   "banana-sweet": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Banana_fruits.jpg/960px-Banana_fruits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Bananes douces",
-    "credit": "Subash Bose 29 · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Banana_fruits.jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Ripe_bananas.jpg/960px-Ripe_bananas.jpg",
+    "alt": "Gros plan sur des bananes jaunes bien mûres, prêtes à manger",
+    "credit": "Kellychard kariuki · CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Ripe_bananas.jpg",
     "license": "CC BY-SA 4.0",
-    "file": "Banana fruits.jpg"
+    "file": "Ripe bananas.jpg"
   },
   "oranges": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Orange-Fruit-Pieces.jpg/960px-Orange-Fruit-Pieces.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -40,12 +40,12 @@
     "file": "Avocado fruit.jpg"
   },
   "tomato": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/Tomatoes_fruit_1.jpg/960px-Tomatoes_fruit_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Tomates fraîches",
-    "credit": "Bamjos · CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Tomatoes_fruit_1.jpg",
-    "license": "CC0",
-    "file": "Tomatoes fruit 1.jpg"
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Tomates_apilados_2.jpg/960px-Tomates_apilados_2.jpg",
+    "alt": "Tomates rouges empilées, cadrées de près sans personne",
+    "credit": "Procsilas Moscas · CC BY 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomates_apilados_2.jpg",
+    "license": "CC BY 2.0",
+    "file": "Tomates apilados 2.jpg"
   },
   "cucumber": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Small_cucumber_-_vegetable.jpg/960px-Small_cucumber_-_vegetable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -295,14 +295,6 @@
     "license": "CC BY-SA 2.0",
     "file": "Honey jar (411317929).jpg"
   },
-  "bissap-juice": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Zobo_%28hibiscus_drink_or_hibiscus_tea%29.jpg/960px-Zobo_%28hibiscus_drink_or_hibiscus_tea%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Jus de bissap",
-    "credit": "Bembety · CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Zobo_(hibiscus_drink_or_hibiscus_tea).jpg",
-    "license": "CC0",
-    "file": "Zobo (hibiscus drink or hibiscus tea).jpg"
-  },
   "margarine": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Margarine_picture.jpg/960px-Margarine_picture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "alt": "Photo réelle de Margarine",
@@ -319,14 +311,6 @@
     "license": "CC BY 4.0",
     "file": "Bottle, mineral water (AM 629578-4).jpg"
   },
-  "pineapple-juice": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Preparing_pineapple_juice_in_Abidjan_in_C%C3%B4te_d%27Ivoire_%281%29.jpg/960px-Preparing_pineapple_juice_in_Abidjan_in_C%C3%B4te_d%27Ivoire_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Jus d’ananas",
-    "credit": "Hanay · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Preparing_pineapple_juice_in_Abidjan_in_C%C3%B4te_d%27Ivoire_(1).jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Preparing pineapple juice in Abidjan in Côte d'Ivoire (1).jpg"
-  },
   "alpina-water": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Bottle%2C_mineral_water_%28AM_1999.167.4-2%29.jpg/960px-Bottle%2C_mineral_water_%28AM_1999.167.4-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "alt": "Photo réelle de Eau Alpina",
@@ -334,14 +318,6 @@
     "url": "https://commons.wikimedia.org/wiki/File:Bottle,_mineral_water_(AM_1999.167.4-2).jpg",
     "license": "CC BY 4.0",
     "file": "Bottle, mineral water (AM 1999.167.4-2).jpg"
-  },
-  "passion-juice": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/2020-06-23_19_31_14_A_glass_of_Welch%27s_Passion_Fruit_Juice_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg/960px-2020-06-23_19_31_14_A_glass_of_Welch%27s_Passion_Fruit_Juice_in_the_Franklin_Farm_section_of_Oak_Hill%2C_Fairfax_County%2C_Virginia.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Jus de maracuja",
-    "credit": "Famartin · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:2020-06-23_19_31_14_A_glass_of_Welch%27s_Passion_Fruit_Juice_in_the_Franklin_Farm_section_of_Oak_Hill,_Fairfax_County,_Virginia.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "2020-06-23 19 31 14 A glass of Welch's Passion Fruit Juice in the Franklin Farm section of Oak Hill, Fairfax County, Virginia.jpg"
   },
   "garlic": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bunch_of_garlic_cloves.jpg/960px-Bunch_of_garlic_cloves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -393,7 +369,7 @@
   },
   "plantain": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Banane_plantain_%28Musaceae%29.jpg/960px-Banane_plantain_%28Musaceae%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Bananes plantain",
+    "alt": "Bananes plantain vertes à cuire, en gros plan",
     "credit": "Filo gèn' · CC BY-SA 4.0",
     "url": "https://commons.wikimedia.org/wiki/File:Banane_plantain_(Musaceae).jpg",
     "license": "CC BY-SA 4.0",
@@ -416,12 +392,12 @@
     "file": "Salted Fish for sale.jpg"
   },
   "sardine": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Trawler_filled_with_sardines_..JPG/960px-Trawler_filled_with_sardines_..JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Sardines congelées",
-    "credit": "Rudolph.A.furtado · CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Trawler_filled_with_sardines_..JPG",
-    "license": "CC0",
-    "file": "Trawler filled with sardines ..JPG"
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/26_Sardine_at_a_fish_market_in_Italy_-_free_photo_with_attribution_%28CC-BY%29.jpg/960px-26_Sardine_at_a_fish_market_in_Italy_-_free_photo_with_attribution_%28CC-BY%29.jpg",
+    "alt": "Sardines fraîches en gros plan",
+    "credit": "Marek Ślusarczyk · CC BY 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:26_Sardine_at_a_fish_market_in_Italy_-_free_photo_with_attribution_(CC-BY).jpg",
+    "license": "CC BY 3.0",
+    "file": "26 Sardine at a fish market in Italy.jpg"
   },
   "chicken-liver": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Broiler_liver.jpg/960px-Broiler_liver.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -431,21 +407,13 @@
     "license": "CC BY-SA 4.0",
     "file": "Broiler liver.jpg"
   },
-  "orange-soda": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/OK_Beverage_Orange_Soda_Bottle_-_DPLA_-_e1c275e65204b52253e2e0e7faa81a50_%28page_1%29.jpg/960px-OK_Beverage_Orange_Soda_Bottle_-_DPLA_-_e1c275e65204b52253e2e0e7faa81a50_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Boisson gazeuse orange",
-    "credit": "O.K. Beverage Company · Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:OK_Beverage_Orange_Soda_Bottle_-_DPLA_-_e1c275e65204b52253e2e0e7faa81a50_(page_1).jpg",
-    "license": "Public domain",
-    "file": "OK Beverage Orange Soda Bottle - DPLA - e1c275e65204b52253e2e0e7faa81a50 (page 1).jpg"
-  },
   "capitaine": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/54/Nile_perch.png/960px-Nile_perch.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Poisson capitaine",
-    "credit": "Boulenger, George Albert; Loat, L. · Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Nile_perch.png",
-    "license": "Public domain",
-    "file": "Nile perch.png"
+    "src": "https://freshperch.co.ug/slider/slider5.jpg",
+    "alt": "Poisson capitaine entier posé sur de la glace",
+    "credit": "Fresh Perch Limited · photo produit",
+    "url": "https://freshperch.co.ug/",
+    "license": "Image produit du vendeur",
+    "file": "Fresh Nile perch on ice"
   },
   "chicken-14": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg/960px-Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -472,12 +440,12 @@
     "file": "Raw beef steaks.jpg"
   },
   "cassava-flour": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/A_woman_spreads_out_cassava_flour_for_drying.jpg/960px-A_woman_spreads_out_cassava_flour_for_drying.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Farine de manioc",
-    "credit": "Nduati.githae · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:A_woman_spreads_out_cassava_flour_for_drying.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "A woman spreads out cassava flour for drying.jpg"
+    "src": "https://rhbulk.com/cdn/shop/files/RHBulk_Organic_Cassava_Flour_Loose_01292024_010.jpg?v=1712257451&width=1445",
+    "alt": "Farine de manioc blanche en gros plan",
+    "credit": "RHBulk · photo produit",
+    "url": "https://rhbulk.com/products/cassava-flour",
+    "license": "Image produit du fabricant",
+    "file": "RHBulk cassava flour"
   },
   "butter": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Butter_block.JPG/960px-Butter_block.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -504,12 +472,12 @@
     "file": "Bag of frozen rocoto.jpg"
   },
   "cola": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E8%9B%87%E5%8F%A3_Shekou_%E6%B2%83%E7%88%BE%E7%91%AA_Walmart_Store_August_2018_IX2_Coca_Cola_bottles_drink_%281%29.jpg/960px-SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E8%9B%87%E5%8F%A3_Shekou_%E6%B2%83%E7%88%BE%E7%91%AA_Walmart_Store_August_2018_IX2_Coca_Cola_bottles_drink_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Boisson gazeuse goût cola",
-    "credit": "Capwiuejooh · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:SZ_%E6%B7%B1%E5%9C%B3_Shenzhen_%E8%9B%87%E5%8F%A3_Shekou_%E6%B2%83%E7%88%BE%E7%91%AA_Walmart_Store_August_2018_IX2_Coca_Cola_bottles_drink_(1).jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "SZ 深圳 Shenzhen 蛇口 Shekou 沃爾瑪 Walmart Store August 2018 IX2 Coca Cola bottles drink (1).jpg"
+    "src": "https://www.shoppi.cd/cdn/shop/files/ITM012148_Jeremy_1befaf3c-0d1f-4572-967a-31d2393f7aee_1080x.jpg?v=1790681964",
+    "alt": "Bouteille de Coca-Cola 30 cl vendue à Kinshasa",
+    "credit": "Shoppi S&K · photo produit",
+    "url": "https://www.shoppi.cd/en/products/coca-cola-plastic-btl-300ml",
+    "license": "Photo produit du vendeur",
+    "file": "Coca-Cola 300 ml"
   },
   "chicken-12": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg/960px-Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -600,12 +568,12 @@
     "file": "Hmong sausage spicy at Como Meats Hmongtown Marketplace.jpg"
   },
   "fufu-flour": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/A_woman_spreads_out_cassava_flour_for_drying.jpg/960px-A_woman_spreads_out_cassava_flour_for_drying.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Farine de fufu",
-    "credit": "Nduati.githae · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:A_woman_spreads_out_cassava_flour_for_drying.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "A woman spreads out cassava flour for drying.jpg"
+    "src": "https://cdn.freshdi.com/files/8d426020ba0b34d8af1b602d81a417ac.jpeg",
+    "alt": "Farine de manioc fine en gros plan",
+    "credit": "Freshdi · photo produit",
+    "url": "https://freshdi.com/product/MOCAF-CASSAVA-FLOUR",
+    "license": "Image produit du vendeur",
+    "file": "MOCAF cassava flour"
   },
   "cheese-portions": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Wedge_of_Laughing_Cow_spreadable_cheese_Original_Creamy_Swiss_flavor.JPG/960px-Wedge_of_Laughing_Cow_spreadable_cheese_Original_Creamy_Swiss_flavor.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -647,14 +615,6 @@
     "license": "CC BY-SA 4.0",
     "file": "Fresh Scali bread loaf from Winter Hill Bakery.jpg"
   },
-  "large-water": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Water_bottle_3.jpg/960px-Water_bottle_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Eau potable grand format",
-    "credit": "Pranavshivakumar · CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Water_bottle_3.jpg",
-    "license": "CC BY-SA 3.0",
-    "file": "Water bottle 3.jpg"
-  },
   "peanuts": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Peanuts_%28Arachis_hypogaea%29_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_peeled.jpg/960px-Peanuts_%28Arachis_hypogaea%29_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_peeled.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "alt": "Photo réelle de Arachides décortiquées",
@@ -695,14 +655,6 @@
     "license": "CC BY 4.0",
     "file": "Sugar crystals, granulated.jpg"
   },
-  "ginger-juice": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/9/94/Ginger_Juice%2C_with_other_Herbs._Traditional_Congolese_Juice_to_treat_Cold_Cough_and_Sore_Throat.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
-    "alt": "Photo réelle de Jus de gingembre",
-    "credit": "Rahul Tilak · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Ginger_Juice,_with_other_Herbs._Traditional_Congolese_Juice_to_treat_Cold_Cough_and_Sore_Throat.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Ginger Juice, with other Herbs. Traditional Congolese Juice to treat Cold Cough and Sore Throat.jpg"
-  },
   "turkey-tail": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Meat_food_turkey.jpg/960px-Meat_food_turkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "alt": "Photo réelle de Croupions de dinde",
@@ -726,5 +678,61 @@
     "url": "https://commons.wikimedia.org/wiki/File:Raw_chicken_thighs.jpg",
     "license": "CC BY 3.0",
     "file": "Raw chicken thighs.jpg"
+  },
+  "fanta-orange": {
+    "src": "https://www.shoppi.cd/cdn/shop/files/FANTA_1080x.jpg?v=1735247025",
+    "alt": "Bouteille de Fanta Orange 30 cl vendue à Kinshasa",
+    "credit": "Shoppi S&K · photo produit",
+    "url": "https://www.shoppi.cd/products/fanta-plastic-btl-300ml",
+    "license": "Photo produit du vendeur",
+    "file": "Fanta Orange 300 ml"
+  },
+  "vitalo-grenadine": {
+    "src": "https://www.shoppi.cd/cdn/shop/files/ITM012227_front_adf59d03-92db-4d81-85ff-f505798445d7_1024x1024.jpg?v=1735246460",
+    "alt": "Bouteille de Vitalo Grenadine 30 cl vendue à Kinshasa",
+    "credit": "Shoppi S&K · photo produit",
+    "url": "https://www.shoppi.cd/en/products/vitalo-grenadine-300ml",
+    "license": "Photo produit du vendeur",
+    "file": "Vitalo Grenadine 300 ml"
+  },
+  "festa-ananas": {
+    "src": "https://www.festa.cd/storage/407/Ananas-400-500x500.png",
+    "alt": "Bouteille de Festa Ananas 40 cl, marque de Kinshasa",
+    "credit": "Festa RDC · visuel officiel",
+    "url": "https://www.festa.cd/ananas",
+    "license": "Image officielle du fabricant",
+    "file": "Festa Ananas 400 ml"
+  },
+  "festa-maracuja": {
+    "src": "https://www.festa.cd/storage/713/festa-maracuja-ok-normal.png",
+    "alt": "Bouteille de Festa Maracuja 40 cl, marque de Kinshasa",
+    "credit": "Festa RDC · visuel officiel",
+    "url": "https://www.festa.cd/maracuja",
+    "license": "Image officielle du fabricant",
+    "file": "Festa Maracuja 400 ml"
+  },
+  "tembo": {
+    "src": "https://bracongo.cd/uploads/boissons/image_1789337556_21e8e7b79178.png",
+    "alt": "Bouteille de bière ambrée Tembo",
+    "credit": "Bracongo · visuel officiel",
+    "url": "https://bracongo.cd/Boisson/tembo",
+    "license": "Image officielle du fabricant",
+    "file": "Tembo bottle"
+  },
+  "nkoyi": {
+    "src": "https://bracongo.cd/img/blonde.webp",
+    "alt": "Bouteille de bière blonde N’koyi",
+    "credit": "Bracongo · visuel officiel",
+    "url": "https://bracongo.cd/Nos-marques",
+    "license": "Image officielle du fabricant",
+    "file": "N’koyi Blonde"
+  },
+  "beaufort": {
+    "src": "https://bracongo.cd/uploads/boissons/image_1789337291_ea4269ae0d4c.png",
+    "alt": "Bouteille de bière Beaufort blonde",
+    "credit": "Bracongo · visuel officiel",
+    "url": "https://bracongo.cd/Nos-marques",
+    "license": "Image officielle du fabricant",
+    "file": "Beaufort bottle"
   }
 }

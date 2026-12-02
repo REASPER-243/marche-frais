@@ -1,11 +1,11 @@
 {
   "banana-sweet": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Ripe_bananas.jpg/960px-Ripe_bananas.jpg",
-    "alt": "Gros plan sur des bananes jaunes bien mûres, prêtes à manger",
-    "credit": "Kellychard kariuki · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Ripe_bananas.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Ripe bananas.jpg"
+    "file": "bananes-jaunes-client.png",
+    "src": "./assets/products/bananes-jaunes-client.png",
+    "credit": "Photo fournie par le client",
+    "license": "Photo fournie par le client",
+    "url": "",
+    "alt": "Bananes jaunes mûres en grand régime, prêtes à manger"
   },
   "oranges": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Orange-Fruit-Pieces.jpg/960px-Orange-Fruit-Pieces.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -16,36 +16,36 @@
     "file": "Orange-Fruit-Pieces.jpg"
   },
   "mango": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/Green_Mango_Fruit.jpg/960px-Green_Mango_Fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Mangues de saison",
-    "credit": "Mokkie · CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Green_Mango_Fruit.jpg",
-    "license": "CC BY-SA 3.0",
-    "file": "Green Mango Fruit.jpg"
+    "file": "Basket full of mangoes in rohonpur market, chapainababagonj, Bangladesh.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Basket_full_of_mangoes_in_rohonpur_market,_chapainababagonj,_Bangladesh.jpg?width=960",
+    "credit": "Ferdous · CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Basket_full_of_mangoes_in_rohonpur_market,_chapainababagonj,_Bangladesh.jpg",
+    "alt": "Grand panier rempli de mangues mûres à vendre au kilo"
   },
   "pineapple": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Pineapple_fruit%2C_April_2023.jpg/960px-Pineapple_fruit%2C_April_2023.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Ananas",
-    "credit": "Grace789 · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Pineapple_fruit,_April_2023.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Pineapple fruit, April 2023.jpg"
+    "file": "ananas-panier-client.png",
+    "src": "./assets/products/ananas-panier-client.png",
+    "credit": "Photo fournie par le client",
+    "license": "Photo fournie par le client",
+    "url": "",
+    "alt": "Panier rempli d’ananas entiers, sans personne"
   },
   "avocado": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/Avocado_fruit.jpg/960px-Avocado_fruit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Avocats mûrs",
-    "credit": "Denis kasozi · CC BY 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Avocado_fruit.jpg",
-    "license": "CC BY 4.0",
-    "file": "Avocado fruit.jpg"
+    "file": "Fresh Avocados Displayed.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Fresh_Avocados_Displayed.jpg?width=960",
+    "credit": "PAULIX04 · CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Fresh_Avocados_Displayed.jpg",
+    "alt": "Grand tas d’avocats verts mûrs, vendu en quantité"
   },
   "tomato": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Tomates_apilados_2.jpg/960px-Tomates_apilados_2.jpg",
-    "alt": "Tomates rouges empilées, cadrées de près sans personne",
-    "credit": "Procsilas Moscas · CC BY 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Tomates_apilados_2.jpg",
-    "license": "CC BY 2.0",
-    "file": "Tomates apilados 2.jpg"
+    "file": "Tomato basket.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Tomato_basket.jpg?width=960",
+    "credit": "Krish Dulal · CC BY-SA 3.0",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Tomato_basket.jpg",
+    "alt": "Panier rempli de tomates rouges au marché"
   },
   "cucumber": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Small_cucumber_-_vegetable.jpg/960px-Small_cucumber_-_vegetable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -56,20 +56,12 @@
     "file": "Small cucumber - vegetable.jpg"
   },
   "onion": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Red_Onion_on_White.JPG/960px-Red_Onion_on_White.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Oignons rouges",
-    "credit": "Colin · CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Red_Onion_on_White.JPG",
-    "license": "CC BY-SA 3.0",
-    "file": "Red Onion on White.JPG"
-  },
-  "pondu-ready": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Tshaka_Madesu_%28Beans_%EF%BC%86_cassava_leaves_stew%29.jpg/960px-Tshaka_Madesu_%28Beans_%EF%BC%86_cassava_leaves_stew%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Pondu préparé",
-    "credit": "OussamaHamama · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Tshaka_Madesu_(Beans_%EF%BC%86_cassava_leaves_stew).jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Tshaka Madesu (Beans ＆ cassava leaves stew).jpg"
+    "file": "oignons-marche-client.png",
+    "src": "./assets/products/oignons-marche-client.png",
+    "credit": "Photo fournie par le client",
+    "license": "Photo fournie par le client",
+    "url": "",
+    "alt": "Caisses pleines d’oignons rouges et blancs dans un marché"
   },
   "okra": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Okra_Vegetable.jpg/960px-Okra_Vegetable.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -224,12 +216,12 @@
     "file": "Shandong Tai'an corn flour.jpg"
   },
   "corn-cobs": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7e/Brazilian_corn_on_the_cob.jpg/960px-Brazilian_corn_on_the_cob.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Maïs frais en épis",
-    "credit": "Ninatravassos · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Brazilian_corn_on_the_cob.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Brazilian corn on the cob.jpg"
+    "file": "Colourful corn cobs (6235585777).jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Colourful_corn_cobs_(6235585777).jpg?width=960",
+    "credit": "pamsai · CC BY-SA 2.0",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Colourful_corn_cobs_(6235585777).jpg",
+    "alt": "Épis de maïs colorés réunis en grand lot de marché"
   },
   "peas": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/A_sack_of_split_peas_awaits_distribution_at_a_joint_WFP_ACTED_site_in_central_Bamako%2C_Mali_%288511068596%29.jpg/960px-A_sack_of_split_peas_awaits_distribution_at_a_joint_WFP_ACTED_site_in_central_Bamako%2C_Mali_%288511068596%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -288,12 +280,12 @@
     "file": "Palm oil, Guinea Photo 1.jpg"
   },
   "honey": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Honey_jar_%28411317929%29.jpg/960px-Honey_jar_%28411317929%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Miel local",
-    "credit": "Nic McPhee from Morris, MN, USA · CC BY-SA 2.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Honey_jar_(411317929).jpg",
-    "license": "CC BY-SA 2.0",
-    "file": "Honey jar (411317929).jpg"
+    "file": "Runny hunny.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Runny_hunny.jpg?width=960",
+    "credit": "USDA · domaine public",
+    "license": "Domaine public",
+    "url": "https://commons.wikimedia.org/wiki/File:Runny_hunny.jpg",
+    "alt": "Miel liquide doré rempli dans un pot avec une cuillère à miel"
   },
   "margarine": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Margarine_picture.jpg/960px-Margarine_picture.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -320,44 +312,44 @@
     "file": "Bottle, mineral water (AM 1999.167.4-2).jpg"
   },
   "garlic": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Bunch_of_garlic_cloves.jpg/960px-Bunch_of_garlic_cloves.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Ail frais",
-    "credit": "Tomascastelazo · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Bunch_of_garlic_cloves.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Bunch of garlic cloves.jpg"
+    "file": "GarlicBasket.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/GarlicBasket.jpg?width=960",
+    "credit": "Jonathunder · CC BY-SA 3.0",
+    "license": "CC BY-SA 3.0",
+    "url": "https://commons.wikimedia.org/wiki/File:GarlicBasket.jpg",
+    "alt": "Panier rempli de têtes d’ail frais"
   },
   "cassava-leaves": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Fresh_cassava_leaves_from_the_plant.jpg/960px-Fresh_cassava_leaves_from_the_plant.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Feuilles de manioc (pondu)",
-    "credit": "Attahokah · CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Fresh_cassava_leaves_from_the_plant.jpg",
-    "license": "CC0",
-    "file": "Fresh cassava leaves from the plant.jpg"
+    "file": "pondu-feuilles-client.png",
+    "src": "./assets/products/pondu-feuilles-client.png",
+    "credit": "Photo fournie par le client",
+    "license": "Photo fournie par le client",
+    "url": "",
+    "alt": "Feuilles fraîches de pondu présentées en grande quantité"
   },
   "beans-red": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Red_kidney_beans_2024-11-27.jpg/960px-Red_kidney_beans_2024-11-27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Haricots rouges",
-    "credit": "Bean appreciator · CC0",
-    "url": "https://commons.wikimedia.org/wiki/File:Red_kidney_beans_2024-11-27.jpg",
-    "license": "CC0",
-    "file": "Red kidney beans 2024-11-27.jpg"
+    "file": "BeansTlaya.JPG",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/BeansTlaya.JPG?width=960",
+    "credit": "AlejandroLinaresGarcia · CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:BeansTlaya.JPG",
+    "alt": "Différents haricots présentés en grands paniers de marché"
   },
   "beans-white": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Ojito_bolita_beans_with_white_back_drop.jpg/960px-Ojito_bolita_beans_with_white_back_drop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Haricots blancs",
-    "credit": "Roemj9999 · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Ojito_bolita_beans_with_white_back_drop.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Ojito bolita beans with white back drop.jpg"
+    "file": "Flageolet beans in bag.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Flageolet_beans_in_bag.jpg?width=960",
+    "credit": "psrobin · CC BY-SA 2.0",
+    "license": "CC BY-SA 2.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Flageolet_beans_in_bag.jpg",
+    "alt": "Haricots blancs dans un sac de vente en gros"
   },
   "kwanga": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Kwanga-chikwangue.jpg/960px-Kwanga-chikwangue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Kwanga / chikwangue",
+    "file": "Kwanga.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Kwanga.jpg?width=960",
     "credit": "OussamaHamama · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Kwanga-chikwangue.jpg",
     "license": "CC BY-SA 4.0",
-    "file": "Kwanga-chikwangue.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Kwanga.jpg",
+    "alt": "Plusieurs morceaux de kwanga emballés pour la vente"
   },
   "soured-milk": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/9/90/Madila%28Fermented_milk%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -368,12 +360,12 @@
     "file": "Madila(Fermented milk).jpg"
   },
   "plantain": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Banane_plantain_%28Musaceae%29.jpg/960px-Banane_plantain_%28Musaceae%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Bananes plantain vertes à cuire, en gros plan",
-    "credit": "Filo gèn' · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Banane_plantain_(Musaceae).jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Banane plantain (Musaceae).jpg"
+    "file": "Green Plantains (Unsplash).jpg",
+    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/95/Green_Plantains_%28Unsplash%29.jpg/960px-Green_Plantains_%28Unsplash%29.jpg",
+    "credit": "Henry Doe · CC0",
+    "license": "CC0",
+    "url": "https://commons.wikimedia.org/wiki/File:Green_Plantains_(Unsplash).jpg",
+    "alt": "Bananes plantain vertes regroupées en régime, à bouillir ou à griller"
   },
   "tilapia": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Liat_Portal_for_Foodie_Disorder_-_Whole_raw_tilapia_fish.jpg/960px-Liat_Portal_for_Foodie_Disorder_-_Whole_raw_tilapia_fish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -440,12 +432,12 @@
     "file": "Raw beef steaks.jpg"
   },
   "cassava-flour": {
-    "src": "https://rhbulk.com/cdn/shop/files/RHBulk_Organic_Cassava_Flour_Loose_01292024_010.jpg?v=1712257451&width=1445",
-    "alt": "Farine de manioc blanche en gros plan",
-    "credit": "RHBulk · photo produit",
-    "url": "https://rhbulk.com/products/cassava-flour",
-    "license": "Image produit du fabricant",
-    "file": "RHBulk cassava flour"
+    "file": "Cassava Flour Display for sale.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Cassava_Flour_Display_for_sale.jpg?width=960",
+    "credit": "Yesua Aliki Uriah · CC BY-SA 4.0",
+    "license": "CC BY-SA 4.0",
+    "url": "https://commons.wikimedia.org/wiki/File:Cassava_Flour_Display_for_sale.jpg",
+    "alt": "Farine de manioc déjà moulue, présentée en quantité pour la vente"
   },
   "butter": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Butter_block.JPG/960px-Butter_block.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -488,12 +480,12 @@
     "file": "Whole raw chicken - Japan Dec 22 2019.jpeg"
   },
   "pepper": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/DFC_6122_A_vibrant_pile_of_fresh_red_chilies_with_glossy_skins_and_bright_green_stems_ready_to_spice_up_any_dish.jpg/960px-DFC_6122_A_vibrant_pile_of_fresh_red_chilies_with_glossy_skins_and_bright_green_stems_ready_to_spice_up_any_dish.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Piment frais",
-    "credit": "PattayaPatrol · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:DFC_6122_A_vibrant_pile_of_fresh_red_chilies_with_glossy_skins_and_bright_green_stems_ready_to_spice_up_any_dish.jpg",
+    "file": "Basket of chili peppers in Laos.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Basket_of_chili_peppers_in_Laos.jpg?width=960",
+    "credit": "Gzzz · CC BY-SA 4.0",
     "license": "CC BY-SA 4.0",
-    "file": "DFC 6122 A vibrant pile of fresh red chilies with glossy skins and bright green stems ready to spice up any dish.jpg"
+    "url": "https://commons.wikimedia.org/wiki/File:Basket_of_chili_peppers_in_Laos.jpg",
+    "alt": "Grand panier de piments frais rouges et verts"
   },
   "wilki-11": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg/960px-Whole_raw_chicken_-_Japan_Dec_22_2019.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -520,12 +512,12 @@
     "file": "Part of Chicken Gizzard.JPG"
   },
   "eggplant": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Aubergine-Varianten.JPG/960px-Aubergine-Varianten.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Aubergines africaines",
-    "credit": "Grey Geezer · CC BY-SA 3.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Aubergine-Varianten.JPG",
+    "file": "Valencia market - aubergines.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Valencia_market_-_aubergines.jpg?width=960",
+    "credit": "Hans Hillewaert · CC BY-SA 3.0",
     "license": "CC BY-SA 3.0",
-    "file": "Aubergine-Varianten.JPG"
+    "url": "https://commons.wikimedia.org/wiki/File:Valencia_market_-_aubergines.jpg",
+    "alt": "Aubergines entassées en grande quantité sur un étal de marché"
   },
   "kidney": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/DFC_1757_Close-up_of_freshly_sliced_raw_beef_kidneys_piled_together_showing_the_deep_red_flesh_and_glossy_surfaces.jpg/960px-DFC_1757_Close-up_of_freshly_sliced_raw_beef_kidneys_piled_together_showing_the_deep_red_flesh_and_glossy_surfaces.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -616,12 +608,12 @@
     "file": "Fresh Scali bread loaf from Winter Hill Bakery.jpg"
   },
   "peanuts": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Peanuts_%28Arachis_hypogaea%29_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_peeled.jpg/960px-Peanuts_%28Arachis_hypogaea%29_-_in_shell%2C_shell_cracked_open%2C_shelled%2C_peeled.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Arachides décortiquées",
-    "credit": "Ivar Leidus · CC BY-SA 4.0",
-    "url": "https://commons.wikimedia.org/wiki/File:Peanuts_(Arachis_hypogaea)_-_in_shell,_shell_cracked_open,_shelled,_peeled.jpg",
-    "license": "CC BY-SA 4.0",
-    "file": "Peanuts (Arachis hypogaea) - in shell, shell cracked open, shelled, peeled.jpg"
+    "file": "Groundnuts in a basket.jpg",
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Groundnuts_in_a_basket.jpg?width=960",
+    "credit": "Swathi Sridharan · CC BY-SA 2.5",
+    "license": "CC BY-SA 2.5",
+    "url": "https://commons.wikimedia.org/wiki/File:Groundnuts_in_a_basket.jpg",
+    "alt": "Grand panier d’arachides en vrac, vendu au kilo"
   },
   "frozen-fries": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Frozen_French_Fries_1.jpg/960px-Frozen_French_Fries_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -654,14 +646,6 @@
     "url": "https://commons.wikimedia.org/wiki/File:Sugar_crystals,_granulated.jpg",
     "license": "CC BY 4.0",
     "file": "Sugar crystals, granulated.jpg"
-  },
-  "turkey-tail": {
-    "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Meat_food_turkey.jpg/960px-Meat_food_turkey.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "alt": "Photo réelle de Croupions de dinde",
-    "credit": "John Harvey · Public domain",
-    "url": "https://commons.wikimedia.org/wiki/File:Meat_food_turkey.jpg",
-    "license": "Public domain",
-    "file": "Meat food turkey.jpg"
   },
   "semolina-25": {
     "src": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Shandong_Tai%27an_corn_flour.jpg/960px-Shandong_Tai%27an_corn_flour.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",

@@ -124,7 +124,7 @@ function renderProducts() {
     grid.append(card);
   });
   $('#empty-products').classList.toggle('hidden',list.length>0); $('#all-count').textContent=availableProducts().length;
-  $$('[data-category-count]').forEach(count=>count.textContent=availableProducts().filter(product=>product.category===count.dataset.category).length);
+  $$('[data-category-count]').forEach(count=>count.textContent=availableProducts().filter(product=>product.category===count.dataset.categoryCount).length);
   $('#market-feedback').textContent=$('#search-input').value.trim()?`${list.length} résultat${list.length===1?'':'s'} pour « ${$('#search-input').value.trim()} »`:'';
 }
 function addToCart(id) { if(!selectedCommune) return showToast('Choisis d’abord une commune pour remplir ton panier.'); const product=productById(id); if(!product||product.stock<1) return showToast('Ce produit n’est plus disponible.'); const next=(cart[id]||0)+1; if(next>product.stock) return showToast('La quantité disponible est atteinte.'); cart[id]=next; write(KEYS.cart,cart); renderCart(); openCart(); showToast(`${product.name} ajouté au panier. Le panier est ouvert.`); }
